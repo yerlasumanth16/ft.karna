@@ -1,0 +1,932 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FT Karnaa | Instant Reel Booking</title>
+<script>(function(){try{var f=window.fetch;var d=Object.getOwnPropertyDescriptor(window,'fetch')||Object.getOwnPropertyDescriptor(Window.prototype,'fetch');if(d&&d.configurable!==false&&(!d.writable||!d.set)){Object.defineProperty(window,'fetch',{configurable:true,enumerable:true,get:function(){return f;},set:function(fn){if(typeof fn==='function')f=fn;}});}}catch(_){}})();</script>
+<style>
+
+/* PREMIUM INTERACTIVE BACKGROUND — HEADER STAYS SOLID BLACK */
+html { background: #08090d; }
+body {
+  margin: 0;
+  color: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+  background: transparent !important;
+  isolation: isolate;
+  --scroll-glow: 0px;
+  --scroll-shift: 0%;
+}
+header {
+  position: relative;
+  z-index: 5;
+  background: #000 !important;
+}
+
+/* Fixed cinematic light field: shifts gently as the visitor scrolls */
+body::before {
+  content: "";
+  position: fixed;
+  top: 96px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 38% 30% at 12% calc(12% + var(--scroll-shift)), rgba(255, 16, 24, .20), transparent 72%),
+    radial-gradient(ellipse 34% 34% at 88% calc(52% - var(--scroll-shift)), rgba(105, 115, 145, .13), transparent 72%),
+    radial-gradient(ellipse 48% 30% at 52% 100%, rgba(255, 255, 255, .055), transparent 75%),
+    repeating-linear-gradient(132deg, rgba(255,255,255,.025) 0px, rgba(255,255,255,.025) 1px, transparent 1px, transparent 11px),
+    linear-gradient(135deg, #101116 0%, #090a0f 48%, #111016 100%);
+  background-size: 100% 100%, 100% 100%, 100% 100%, auto, 100% 100%;
+  transform: translateY(calc(var(--scroll-glow) * -0.035));
+  transition: background-position .12s linear;
+}
+
+/* Soft ambient glow that drifts independently behind the page */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 96px 0 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .55;
+  background: radial-gradient(circle at 50% 45%, rgba(255,255,255,.035), transparent 35%);
+  animation: ambientDrift 13s ease-in-out infinite alternate;
+}
+@keyframes ambientDrift {
+  from { transform: translate3d(-3%, -1%, 0) scale(.96); }
+  to { transform: translate3d(3%, 2%, 0) scale(1.08); }
+}
+
+/* Keep all website sections above the animated background */
+body > *:not(header) { position: relative; z-index: 1; }
+@media(max-width:650px) {
+  body::before { top: 82px; }
+  body::after { top: 82px; }
+}
+
+*{box-sizing:border-box}
+body{margin:0;background:transparent !important;color:#fff;font-family:Arial,Helvetica,sans-serif}
+button,input,select,textarea{font:inherit}
+.wrap{width:min(1160px,calc(100% - 36px));margin:auto}
+
+/* RIGHT-ALIGNED BRAND HEADER */
+header{
+  height:96px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 42px;
+  border-bottom:1px solid #181818;
+  background:#000;
+}
+.header-actions{display:flex;align-items:center;gap:10px;position:relative}
+.creator-btn{background:#ff1018;color:#fff;border:0;border-radius:8px;padding:12px 18px;font-weight:900;cursor:pointer}.creator-btn:hover{background:#df0910}
+.menu-btn{background:#ff1018;color:#fff;border:0;border-radius:8px;padding:12px 18px;font-weight:900;cursor:pointer}
+.menu-btn:hover{background:#df0910}
+.menu-dropdown{display:none;position:absolute;right:0;top:52px;width:190px;background:#111;border:1px solid #333;border-radius:10px;overflow:hidden;z-index:1000;box-shadow:0 10px 30px #000}
+.menu-dropdown.open{display:block}
+.menu-dropdown a{display:block;color:#fff;text-decoration:none;padding:14px 16px;border-bottom:1px solid #222;font-weight:700}
+.menu-dropdown a:hover{background:#ff1018}
+header img{
+  width:180px;
+  max-height:70px;
+  object-fit:contain;
+}
+
+/* HERO */
+.hero{
+  text-align:center;
+  padding:100px 0 90px;
+  background:radial-gradient(circle,rgba(255,0,10,.13),transparent 40%);
+}
+h1{font-size:clamp(44px,7vw,78px);line-height:.96;letter-spacing:-.06em;margin:0}
+h1 span{color:#ff1018}
+.hero p{max-width:680px;margin:25px auto 30px;color:#aaa;font-size:18px;line-height:1.7}
+.book{background:#ff1018;color:#fff;border:0;border-radius:9px;padding:16px 34px;font-weight:900;cursor:pointer}
+.book:hover{background:#df0910}
+
+/* REELS */
+section{padding:75px 0}
+.title{text-align:center;margin-bottom:32px}
+.title small{color:#ff1018;font-weight:900;letter-spacing:.15em;text-transform:uppercase}
+.title h2{font-size:clamp(30px,4vw,48px);margin:8px 0}
+.title p{color:#888}
+.reels{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.reel{background:#111;border:1px solid #282828;border-radius:15px;overflow:hidden}
+.preview{aspect-ratio:9/14;display:grid;place-items:center;position:relative;overflow:hidden;background:linear-gradient(145deg,#ff1018,#171717 58%,#303030)}
+.reel:nth-child(2) .preview{background:linear-gradient(145deg,#222,#ff1018,#151515)}
+.reel:nth-child(3) .preview{background:linear-gradient(145deg,#111,#444,#ff1018)}
+.reel:nth-child(4) .preview{background:linear-gradient(145deg,#ff1018,#222)}
+.preview video{width:100%;height:100%;display:block;object-fit:cover;background:#000}.play{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:#000b;border:1px solid #fff8;font-size:22px}
+.label{position:absolute;bottom:12px;left:12px;background:#000b;padding:6px 9px;border-radius:6px;font-size:11px;font-weight:900}
+.info{padding:15px}.info strong{font-size:15px}.info span{display:block;color:#888;font-size:12px;margin-top:5px}
+
+/* BOOKING FORM */
+#booking{display:none;background:rgba(8,9,12,.58);border-top:1px solid #222;border-bottom:1px solid #222}
+#booking.open{display:block}
+.form{max-width:850px;margin:auto;background:#111;border:1px solid #292929;border-radius:18px;padding:28px}
+.formtop{display:flex;justify-content:space-between;margin-bottom:25px}
+.formtop h2{margin:0;font-size:30px}.formtop p{color:#888;margin:6px 0}
+.close{background:#181818;border:1px solid #333;color:#aaa;border-radius:8px;width:38px;height:38px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:block;color:#aaa;font-size:11px;font-weight:900;margin-bottom:7px;letter-spacing:.07em}
+input,select,textarea{width:100%;background:#050505;color:#fff;border:1px solid #303030;border-radius:8px;padding:13px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#ff1018}
+textarea{min-height:110px;resize:vertical}.full{grid-column:1/-1}
+.submit{width:100%;margin-top:20px;background:#ff1018;color:#fff;border:0;border-radius:8px;padding:15px;font-weight:900;cursor:pointer}
+
+/* FOOTER */
+footer{background:rgba(5,5,5,.38);border-top:1px solid #202127;padding:30px;text-align:center;color:#777;font-size:12px}
+.toast{position:fixed;right:20px;bottom:20px;background:#fff;color:#000;padding:14px 18px;border-radius:9px;font-weight:800;opacity:0;transform:translateY(20px);transition:.2s}
+.toast.show{opacity:1;transform:none}
+
+@media(max-width:900px){.reels{grid-template-columns:1fr 1fr}}
+@media(max-width:650px){
+  header{height:82px;padding:0 18px}
+  .menu-btn{padding:10px 14px}
+  .menu-dropdown{right:0;width:170px}
+  .header-actions{display:flex;align-items:center;gap:10px;position:relative}
+.menu-btn{background:#ff1018;color:#fff;border:0;border-radius:8px;padding:12px 18px;font-weight:900;cursor:pointer}
+.menu-btn:hover{background:#df0910}
+.menu-dropdown{display:none;position:absolute;right:0;top:52px;width:190px;background:#111;border:1px solid #333;border-radius:10px;overflow:hidden;z-index:1000;box-shadow:0 10px 30px #000}
+.menu-dropdown.open{display:block}
+.menu-dropdown a{display:block;color:#fff;text-decoration:none;padding:14px 16px;border-bottom:1px solid #222;font-weight:700}
+.menu-dropdown a:hover{background:#ff1018}
+header img{width:145px}
+  .reels,.grid{grid-template-columns:1fr}
+  .full{grid-column:auto}
+  .form{padding:20px}
+}
+
+/* FOUNDER + CONTACT */
+.founder-contact{padding:80px 0;background:transparent;border-top:1px solid #202127}
+.founder-card{max-width:950px;margin:auto;display:grid;grid-template-columns:360px 1fr;gap:35px;align-items:center;background:#111;border:1px solid #292929;border-radius:20px;padding:24px;overflow:hidden}
+.founder-image-wrap{border-radius:15px;overflow:hidden;background:#000;aspect-ratio:4/5}
+.founder-image-wrap img{width:100%;height:100%;display:block;object-fit:cover}
+.founder-info{padding:10px 12px}
+.founder-badge{display:inline-block;color:#ff1018;font-size:11px;font-weight:900;letter-spacing:.16em;border:1px solid #ff1018;border-radius:999px;padding:7px 11px}
+.founder-info h3{font-size:38px;margin:15px 0 4px}
+.founder-info .role{color:#ff1018;font-weight:900;margin:0 0 16px}
+.founder-text{color:#999;line-height:1.7;max-width:520px}
+.contact-details{margin-top:25px;display:grid;gap:14px}
+.contact-item{background:#080808;border:1px solid #242424;border-radius:10px;padding:13px 15px}
+.contact-item span{display:block;color:#777;font-size:10px;font-weight:900;letter-spacing:.12em;margin-bottom:5px}
+.contact-item strong{font-size:14px}
+.contact-item a{color:#fff;text-decoration:none}.contact-item a:hover{color:#ff1018}
+@media(max-width:700px){.founder-card{grid-template-columns:1fr;padding:18px}.founder-image-wrap{max-width:420px;margin:auto}.founder-info{padding:5px}.founder-info h3{font-size:32px}}
+
+
+.reviews{padding:80px 0;background:transparent}
+.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.review-card{background:#111;border:1px solid #292929;border-radius:18px;padding:25px;transition:.3s}
+.review-card:hover{transform:translateY(-8px);border-color:#ff1018}
+.review-stars{color:#FFD700;font-size:22px;margin-bottom:15px}
+.client{display:flex;align-items:center;gap:15px;margin-top:20px}.client img{width:60px;height:60px;border-radius:50%;background:#333}
+@media(max-width:900px){.review-grid{grid-template-columns:1fr}}
+
+
+
+/* WOW INTERACTION LAYER: cinematic particle field + scroll reveals */
+:root { --mx: 50%; --my: 35%; --scroll-progress: 0; }
+body::before {
+  background:
+    radial-gradient(520px circle at var(--mx) var(--my), rgba(255,20,32,.15), transparent 68%),
+    radial-gradient(ellipse 42% 34% at 8% 18%, rgba(255,16,24,.18), transparent 72%),
+    radial-gradient(ellipse 36% 38% at 92% 62%, rgba(90,105,145,.13), transparent 72%),
+    repeating-linear-gradient(132deg, rgba(255,255,255,.022) 0px, rgba(255,255,255,.022) 1px, transparent 1px, transparent 13px),
+    linear-gradient(135deg,#0d0e13 0%,#08090d 52%,#111017 100%);
+}
+#ft-particle-field {
+  position:fixed; inset:82px 0 0; width:100%; height:calc(100% - 82px);
+  z-index:0; pointer-events:none; opacity:.72;
+}
+#ft-scroll-progress {
+  position:fixed; left:0; top:0; height:3px; width:0%; z-index:9999;
+  background:linear-gradient(90deg,#ff1018,#ff6670,#fff);
+  box-shadow:0 0 12px rgba(255,16,24,.75); transition:width .08s linear;
+}
+.hero { position:relative; overflow:hidden; }
+.hero::after {
+  content:""; position:absolute; width:min(70vw,760px); height:min(70vw,760px);
+  left:50%; top:48%; transform:translate(-50%,-50%); border-radius:50%;
+  border:1px solid rgba(255,255,255,.045); box-shadow:0 0 0 35px rgba(255,255,255,.012),0 0 0 80px rgba(255,255,255,.008);
+  pointer-events:none; animation:heroOrbit 18s linear infinite;
+}
+@keyframes heroOrbit { to { transform:translate(-50%,-50%) rotate(360deg); } }
+.reel,.review-card,.contact-item,.founder-card {
+  transition:transform .45s cubic-bezier(.2,.8,.2,1), border-color .35s, box-shadow .35s;
+}
+.reel:hover,.review-card:hover,.contact-item:hover {
+  transform:translateY(-9px); border-color:rgba(255,35,45,.65);
+  box-shadow:0 18px 48px rgba(0,0,0,.42),0 0 28px rgba(255,16,24,.10);
+}
+.book,.menu-btn,.creator-btn,.submit { position:relative; overflow:hidden; transition:transform .25s,box-shadow .25s; }
+.book:hover,.menu-btn:hover,.creator-btn:hover,.submit:hover {
+  transform:translateY(-3px); box-shadow:0 10px 28px rgba(255,16,24,.28);
+}
+.book::after,.menu-btn::after,.creator-btn::after {
+  content:""; position:absolute; top:-80%; left:-45%; width:35%; height:260%;
+  transform:rotate(25deg); background:rgba(255,255,255,.2); transition:left .55s;
+}
+.book:hover::after,.menu-btn:hover::after,.creator-btn:hover::after { left:125%; }
+.reveal-on-scroll { opacity:0; transform:translateY(28px); transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1); }
+.reveal-on-scroll.is-visible { opacity:1; transform:translateY(0); }
+@media (max-width:650px) { #ft-particle-field { opacity:.42; } }
+@media (prefers-reduced-motion: reduce) {
+  *,*::before,*::after { animation-duration:.01ms !important; transition-duration:.01ms !important; }
+  .reveal-on-scroll { opacity:1; transform:none; }
+}
+
+
+
+
+
+/* FT.KARNA — CINEMATIC DEPTH DESIGN */
+:root { color-scheme: dark; --cinematic-red: #ff2633; --depth: 0; }
+html { scroll-behavior: smooth; background:#07080b; }
+body { background:#07080b !important; overflow-x:hidden; }
+body::before {
+  top:96px;
+  background:
+    radial-gradient(ellipse 55% 35% at 50% 0%, rgba(255,25,38,.17), transparent 70%),
+    radial-gradient(ellipse 35% 32% at 5% 48%, rgba(255,30,42,.105), transparent 72%),
+    radial-gradient(ellipse 42% 38% at 100% 82%, rgba(104,115,145,.10), transparent 75%),
+    linear-gradient(180deg,#101116 0%,#08090d 42%,#0b0c11 100%);
+  background-size:100% 100%;
+}
+body::after {
+  inset:96px 0 0; opacity:.8;
+  background:radial-gradient(600px circle at var(--mx,50%) var(--my,35%),rgba(255,35,48,.095),transparent 68%);
+  animation:none;
+}
+#ft-particle-field { opacity:.38; mix-blend-mode:screen; }
+#ft-scroll-progress { height:2px; background:linear-gradient(90deg,#a9000b,#ff2633,#ff9ca2); }
+header { position:sticky; top:0; background:rgba(0,0,0,.88)!important; backdrop-filter:blur(18px); border-bottom:1px solid rgba(255,255,255,.08); }
+.hero {
+  min-height:590px; display:grid; align-items:center; padding:115px 0 125px;
+  isolation:isolate;
+  background:
+    radial-gradient(ellipse 42% 48% at 50% 48%,rgba(255,20,32,.14),transparent 72%),
+    linear-gradient(180deg,rgba(10,10,14,.18),rgba(7,8,11,.0));
+}
+.hero::before {
+  content:"FT.KARNA"; position:absolute; z-index:-1; left:50%; top:49%;
+  transform:translate(-50%,-50%) translateY(calc(var(--hero-parallax,0px) * -.24));
+  white-space:nowrap; font-size:clamp(90px,19vw,260px); font-weight:1000; letter-spacing:-.09em;
+  color:rgba(255,255,255,.018); -webkit-text-stroke:1px rgba(255,255,255,.035); pointer-events:none;
+}
+.hero::after {
+  width:min(66vw,740px); height:min(66vw,740px); top:49%;
+  border-color:rgba(255,255,255,.075);
+  box-shadow:0 0 0 28px rgba(255,255,255,.012),0 0 0 70px rgba(255,255,255,.009),inset 0 0 90px rgba(255,20,32,.045);
+}
+.hero .wrap { transform:translate3d(0,var(--hero-parallax,0px),0); transition:transform .08s linear; }
+h1 { text-shadow:0 8px 50px rgba(0,0,0,.55); }
+h1 span { color:#ff303b; text-shadow:0 0 35px rgba(255,25,38,.28); }
+.hero p { color:#b4b5bd; }
+.book { box-shadow:0 8px 30px rgba(255,16,24,.18); border:1px solid rgba(255,120,125,.25); }
+section:not(.hero) { position:relative; }
+section:not(.hero)::before {
+  content:""; position:absolute; top:0; left:50%; width:min(88%,1080px); height:1px;
+  transform:translateX(-50%); background:linear-gradient(90deg,transparent,rgba(255,255,255,.11),rgba(255,35,45,.24),rgba(255,255,255,.11),transparent);
+}
+.title { margin-bottom:42px; }
+.title small { letter-spacing:.22em; text-shadow:0 0 18px rgba(255,20,32,.3); }
+.title h2 { letter-spacing:-.045em; text-shadow:0 5px 28px rgba(0,0,0,.35); }
+.reels { perspective:1200px; }
+.reel {
+  position:relative; background:linear-gradient(145deg,rgba(27,28,34,.96),rgba(12,13,17,.96));
+  border:1px solid rgba(255,255,255,.10); box-shadow:0 18px 45px rgba(0,0,0,.25);
+  transform:translate3d(0,var(--card-y,0px),0) rotateX(var(--card-rx,0deg)); transform-style:preserve-3d;
+  will-change:transform; transition:border-color .35s,box-shadow .35s;
+}
+.reel::before,.review-card::before {
+  content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+  background:linear-gradient(135deg,rgba(255,255,255,.085),transparent 34%,transparent 70%,rgba(255,35,45,.055)); opacity:.75;
+}
+.reel:hover { transform:translateY(-12px) scale(1.018)!important; border-color:rgba(255,55,65,.55); box-shadow:0 28px 65px rgba(0,0,0,.48),0 0 32px rgba(255,20,32,.10); }
+.preview { background-color:#111; }
+.preview video { filter:saturate(1.04) contrast(1.04); }
+.info { background:linear-gradient(180deg,#15161b,#0d0e12); }
+.review-grid { perspective:1000px; }
+.review-card {
+  position:relative; overflow:hidden; background:linear-gradient(145deg,rgba(27,28,34,.96),rgba(12,13,17,.96));
+  border:1px solid rgba(255,255,255,.10); box-shadow:0 18px 45px rgba(0,0,0,.22);
+  transform:translate3d(0,var(--card-y,0px),0); 
+}
+.review-card:hover { transform:translateY(-10px) scale(1.015); }
+.founder-card {
+  background:linear-gradient(135deg,rgba(27,28,34,.97),rgba(10,11,15,.98));
+  border-color:rgba(255,255,255,.11); box-shadow:0 28px 90px rgba(0,0,0,.42);
+}
+.founder-image-wrap { box-shadow:0 15px 45px rgba(0,0,0,.45); }
+.contact-item { background:linear-gradient(110deg,#15161b,#0b0c10); border-color:rgba(255,255,255,.10); }
+footer { background:rgba(0,0,0,.62); backdrop-filter:blur(12px); }
+.reveal-on-scroll { opacity:0; transform:translateY(42px) scale(.985); filter:blur(3px); transition:opacity .85s ease,transform .85s cubic-bezier(.16,1,.3,1),filter .85s ease; }
+.reveal-on-scroll.is-visible { opacity:1; transform:translateY(0) scale(1); filter:blur(0); }
+@media(max-width:650px) {
+  .hero { min-height:500px; padding:90px 0 100px; }
+  .hero::before { font-size:22vw; }
+  body::before,body::after { top:82px; }
+  #ft-particle-field { opacity:.22; }
+  .reel:hover,.review-card:hover { transform:none!important; }
+}
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto; }
+  .hero .wrap,.reel,.review-card { transform:none!important; }
+}
+
+/* CLEAN HERO BACKDROP — keep the headline, remove decorative text and rings behind it */
+.hero {
+  background: linear-gradient(180deg, rgba(10,11,15,.22), rgba(7,8,11,.12)) !important;
+}
+.hero::before,
+.hero::after {
+  content: none !important;
+  display: none !important;
+  animation: none !important;
+  box-shadow: none !important;
+}
+
+
+/* CLEAN, PLAIN HEADER — keep cinematic effects below the header only */
+header {
+  position: relative;
+  z-index: 100;
+  height: 96px;
+  background: #000 !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+header::before, header::after { content: none !important; display: none !important; }
+header .header-actions { background: transparent !important; }
+header .menu-btn,
+header .creator-btn {
+  background: transparent !important;
+  color: #fff !important;
+  border: 1px solid #292929 !important;
+  border-radius: 6px !important;
+  box-shadow: none !important;
+  transform: none !important;
+  text-shadow: none !important;
+}
+header .menu-btn::after,
+header .creator-btn::after { display: none !important; content: none !important; }
+header .menu-btn:hover,
+header .creator-btn:hover {
+  background: #151515 !important;
+  border-color: #444 !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+@media(max-width:650px) { header { height:82px; } }
+
+
+
+/* CINEMATIC HEADER UPGRADE — premium glass, layered light and depth */
+header {
+  position: sticky;
+  top: 0;
+  height: 96px;
+  z-index: 100;
+  isolation: isolate;
+  overflow: visible;
+  background:
+    radial-gradient(ellipse 340px 110px at 8% 50%, rgba(255,16,24,.16), transparent 72%),
+    radial-gradient(ellipse 260px 90px at 94% 50%, rgba(115,125,155,.10), transparent 75%),
+    linear-gradient(105deg, rgba(18,18,23,.98), rgba(5,5,8,.97) 48%, rgba(17,13,17,.98)) !important;
+  border-bottom: 1px solid rgba(255,255,255,.12);
+  box-shadow: 0 12px 36px rgba(0,0,0,.42), inset 0 -1px 0 rgba(255,20,30,.18);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+header::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 3%, rgba(255,16,24,.95) 24%, rgba(255,255,255,.65) 52%, rgba(255,16,24,.8) 78%, transparent 97%);
+  opacity: .9;
+  pointer-events: none;
+}
+header::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,40,48,.55), rgba(255,255,255,.12), rgba(255,40,48,.42), transparent);
+  pointer-events: none;
+}
+header > a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 15px 0 4px;
+  isolation: isolate;
+}
+header > a::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -34px;
+  top: 50%;
+  width: 250px;
+  height: 76px;
+  transform: translateY(-50%);
+  background: radial-gradient(ellipse, rgba(255,16,24,.16), transparent 70%);
+  filter: blur(8px);
+  pointer-events: none;
+}
+header img {
+  width: 300px;
+  max-height: 72px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 10px rgba(255,25,35,.18));
+  transition: filter .3s ease, transform .3s ease;
+}
+header > a:hover img {
+  filter: drop-shadow(0 0 15px rgba(255,25,35,.42));
+  transform: translateY(-1px);
+}
+.header-actions {
+  padding: 7px;
+  gap: 9px;
+  border: 1px solid rgba(255,255,255,.10);
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(255,255,255,.075), rgba(255,255,255,.018));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 8px 24px rgba(0,0,0,.25);
+}
+.creator-btn, .menu-btn {
+  min-height: 43px;
+  border-radius: 9px;
+  letter-spacing: .045em;
+  border: 1px solid rgba(255,255,255,.13);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 5px 16px rgba(0,0,0,.22);
+}
+.creator-btn {
+  background: linear-gradient(135deg, #ff2932, #bd0710 72%, #8f050b);
+}
+.menu-btn {
+  background: linear-gradient(145deg, #292a31, #111217 72%);
+  border-color: rgba(255,255,255,.17);
+}
+.creator-btn:hover, .menu-btn:hover {
+  filter: brightness(1.13);
+  box-shadow: 0 8px 25px rgba(255,16,24,.22), inset 0 1px 0 rgba(255,255,255,.2);
+}
+.menu-dropdown {
+  top: calc(100% + 15px);
+  padding: 6px;
+  background: linear-gradient(145deg, rgba(27,27,33,.98), rgba(9,9,12,.99));
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 13px;
+  box-shadow: 0 18px 48px rgba(0,0,0,.62), 0 0 24px rgba(255,16,24,.10);
+  backdrop-filter: blur(18px);
+}
+.menu-dropdown a {
+  border: 0;
+  border-radius: 8px;
+  margin: 2px 0;
+  transition: background .2s ease, padding-left .2s ease;
+}
+.menu-dropdown a:hover {
+  background: linear-gradient(90deg, rgba(255,16,24,.25), rgba(255,16,24,.06));
+  padding-left: 21px;
+}
+@media(max-width:650px) {
+  header { height: 82px; padding: 0 14px; }
+  header img { width: 142px; max-height: 60px; }
+  header > a { padding-right: 4px; }
+  .header-actions { padding: 5px; gap: 6px; border-radius: 12px; }
+  .menu-btn, .creator-btn { min-height: 39px; padding: 9px 12px; font-size: 11px; }
+  .menu-dropdown { top: calc(100% + 12px); }
+}
+@media(prefers-reduced-motion:reduce) {
+  header img, .menu-dropdown a { transition: none; }
+}
+
+
+
+/* REFINED HEADER: complementary graphite tone, blended with the cinematic body */
+header {
+  background: linear-gradient(110deg,
+    rgba(20,21,27,.98) 0%,
+    rgba(15,16,21,.98) 48%,
+    rgba(19,19,24,.98) 100%) !important;
+  border-bottom: 1px solid rgba(190,195,210,.13) !important;
+  box-shadow: 0 8px 26px rgba(0,0,0,.24), inset 0 -1px 0 rgba(255,255,255,.025) !important;
+  backdrop-filter: blur(14px) saturate(115%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(115%) !important;
+}
+header::before {
+  height: 1px !important;
+  background: linear-gradient(90deg, transparent, rgba(210,215,230,.24), rgba(255,255,255,.12), rgba(210,215,230,.20), transparent) !important;
+  opacity: .75 !important;
+}
+header::after {
+  background: linear-gradient(90deg, transparent, rgba(180,185,200,.13), transparent) !important;
+}
+header > a::before { background: radial-gradient(ellipse, rgba(170,175,195,.09), transparent 72%) !important; }
+header img { filter: drop-shadow(0 2px 8px rgba(0,0,0,.45)) !important; }
+header > a:hover img { filter: drop-shadow(0 2px 10px rgba(220,225,240,.16)) !important; }
+.header-actions {
+  background: rgba(7,8,12,.34) !important;
+  border-color: rgba(200,205,220,.12) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.035), 0 5px 16px rgba(0,0,0,.16) !important;
+}
+header .creator-btn {
+  background: linear-gradient(135deg, #e51d27, #b91019) !important;
+  border-color: rgba(255,100,105,.34) !important;
+  box-shadow: 0 3px 12px rgba(190,15,25,.16) !important;
+}
+header .menu-btn {
+  background: linear-gradient(145deg, #292b33, #1b1c23) !important;
+  border-color: rgba(210,215,230,.16) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.07) !important;
+}
+header .creator-btn:hover { background: linear-gradient(135deg, #f02a34, #c51620) !important; }
+header .menu-btn:hover { background: linear-gradient(145deg, #353741, #22242c) !important; }
+.menu-dropdown {
+  background: linear-gradient(145deg, rgba(27,28,35,.99), rgba(13,14,19,.99)) !important;
+  border-color: rgba(205,210,225,.14) !important;
+  box-shadow: 0 16px 42px rgba(0,0,0,.5) !important;
+}
+.menu-dropdown a:hover { background: rgba(225,35,45,.16) !important; }
+
+
+/* CINEMATIC REEL STRIP — vertical page scroll drives the gallery left */
+.reel-showcase { position:relative; padding:0 !important; }
+.reel-sticky-stage {
+  position:sticky; top:0; height:100vh; min-height:620px; overflow:hidden;
+  display:flex; flex-direction:column; justify-content:center;
+}
+.reel-sticky-stage .title { width:min(1160px,calc(100% - 36px)); margin:0 auto 34px; flex:0 0 auto; }
+.reel-carousel { width:min(1160px,calc(100% - 36px)); margin:0 auto; overflow:visible; }
+.reels {
+  display:flex !important; gap:22px; width:max-content; overflow:visible;
+  padding:8px 3px 24px; perspective:1400px; will-change:transform;
+  transform:translate3d(0,0,0);
+}
+.reels .reel {
+  flex:0 0 calc((min(1160px, 100vw - 36px) - 66px) / 4);
+  min-width:0; transform-origin:center center; backface-visibility:hidden;
+}
+.reel-showcase::after { content:none !important; display:none !important; }
+@media(max-width:900px) {
+  .reel-sticky-stage { min-height:540px; }
+  .reels .reel { flex-basis:calc((min(900px, 100vw - 36px) - 22px) / 2); }
+}
+@media(max-width:650px) {
+  .reel-sticky-stage { height:86vh; min-height:560px; }
+  .reel-sticky-stage .title { margin-bottom:22px; }
+  .reels { gap:14px; }
+  .reels .reel { flex-basis:78vw; }
+}
+@media(prefers-reduced-motion:reduce) { .reels { will-change:auto; } }
+
+
+/* MENU BUTTON: remove the light outline while keeping its dark premium finish */
+header .menu-btn {
+  border: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+header .menu-btn:focus,
+header .menu-btn:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+
+/* FINAL MENU CLEANUP: remove both the button border and its surrounding wrapper box */
+header .header-actions {
+  border: 0 !important;
+  outline: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+header .menu-btn {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  -webkit-appearance: none;
+  appearance: none;
+}
+header .menu-btn:focus,
+header .menu-btn:focus-visible,
+header .menu-btn:active {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+
+
+/* INCREASED FT.KARNA HEADER LOGO */
+header {
+  min-height: 116px !important;
+  height: 116px !important;
+}
+header > a { min-width: 0; }
+header img {
+  width: 300px !important;
+  max-height: 200px !important;
+  height: auto !important;
+  object-fit: contain !important;
+}
+@media (max-width: 650px) {
+  header {
+    min-height: 96px !important;
+    height: 96px !important;
+  }
+  header img {
+    width: 200px !important;
+    max-height: 82px !important;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<header>
+  <a href="#" aria-label="FT Karnaa home">
+    <img src="ftkarna.PNG" alt="FT Karnaa">
+  </a>
+  <div class="header-actions">
+    
+    <button class="menu-btn" type="button" onclick="toggleMenu()">MENU ☰</button>
+    <nav class="menu-dropdown" id="menuDropdown">
+      <a href="#" onclick="closeMenu()">HOME</a>
+      <a href="package.html" onclick="closeMenu()">PACKAGES</a>
+      <a href="booking status.html">MY BOOKINGS</a>
+      <a href="track.html">TRACK STATUS</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>Book a CREATOR <br><span>Make it VIRAL .</span></h1>
+    <p>FT Karnaa connects brands with ready-to-create talent. Pick your creator, choose your reel style, lock the slot and get your content moving — instantly..</p>
+    <button class="book" onclick="window.location.href='booking slot.html'">BOOK A SLOT</button>
+  </div>
+</section>
+
+
+
+<section class="reel-showcase" id="reelShowcase">
+  <div class="reel-sticky-stage">
+    <div class="title">
+      <small>Creator Work</small>
+      <h2>Instant Reels crafted by our Creators.</h2>
+      <p>We Craft it in 10 Minutes.</p>
+    </div>
+    <div class="reel-carousel">
+      <div class="reels" id="reelsTrack">
+        <div class="reel"><div class="preview"><video controls autoplay muted playsinline preload="metadata"><source src="Festival Shoot.MP4">Your browser does not support this video.</video></div><div class="info"><strong>FESTIVAL REEL</strong></div></div>
+        <div class="reel"><div class="preview"><video controls autoplay muted playsinline preload="metadata"><source src="Car shoot.MP4">Your browser does not support this video.</video></div><div class="info"><strong>CAR DELIVERY REEL</strong></div></div>
+        <div class="reel"><div class="preview"><video controls autoplay muted playsinline preload="metadata"><source src="Wedding shoot.MP4">Your browser does not support this video.</video></div><div class="info"><strong>WEDDING REEL</strong></div></div>
+        <div class="reel"><div class="preview"><video controls autoplay muted playsinline preload="metadata"><source src="Birthday Shoot.MP4">Your browser does not support this video.</video></div><div class="info"><strong>BIRTHDAY REEL</strong></div></div>
+        <!-- ADD MORE REELS: copy one .reel card above, change the video filename and title.
+             Every added card automatically joins the cinematic roller as visitors scroll. -->
+        <!--
+        <div class="reel"><div class="preview"><video controls muted playsinline preload="metadata"><source src="Your Next Reel.MP4"></video></div><div class="info"><strong>YOUR NEXT REEL</strong></div></div>
+        -->
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="reviews"><div class="wrap"><div class="title"><small>CLIENT REVIEWS</small><h2>Stories From Our Happy Clients</h2><p>Trusted by brands and businesses.</p></div>
+<div class="review-grid">
+<div class="review-card"><div class="review-stars">★★★★★</div><p>Thank you @ft.karnaa__ for wonderful shoot..</p><div class="client"><div><h4>Tarun Kumar</h4><span>Bike Delivery Client</span></div></div></div>
+<div class="review-card"><div class="review-stars">★★★★★</div><p>Thank you @ft.karnaa__ for the beautiful shoot and you created the very beautiful memories..</p><div class="client"><div><h4>AKhil & Chandana</h4><span>Wedding Client</span></div></div></div>
+<div class="review-card"><div class="review-stars">★★★★★</div><p>Thank you @ft.karnaa__ You Created unforgottable Memories..          
+
+
+</p><div class="client"><div><h4>Sabiha</h4><span>Birthday Client </span></div></div></div>
+</div></div></section>
+
+
+<section class="founder-contact" id="contact">
+<div class="wrap">
+<div style="max-width:900px;margin:auto;padding:40px 20px;text-align:center;background:transparent;">
+<h2 style="font-size:46px;margin-bottom:10px;">READY TO CREATE YOUR NEXT REEL?</h2>
+<p style="color:#aaa;font-size:18px;margin-bottom:35px;">Follow FT.Karna and contact us for bookings.</p>
+<div style="display:grid;gap:18px;max-width:650px;margin:auto;">
+<a href="https://instagram.com/ft.karnaa__" style="display:block;background:#111;border:1px solid #333;color:#fff;text-decoration:none;padding:18px;border-radius:14px;">📷 Follow us on Instagram<br><strong>@ft.karnaa__</strong></a>
+<a href="mailto:ft.karnaa@gmail.com" style="display:block;background:#111;border:1px solid #333;color:#fff;text-decoration:none;padding:18px;border-radius:14px;">📧 Email Us<br><strong>ft.karnaa@gmail.com</strong></a>
+<a href="tel:+919992441551" style="display:block;background:#111;border:1px solid #333;color:#fff;text-decoration:none;padding:18px;border-radius:14px;">📞 Contact Us<br><strong>+91 99924 41551</strong></a>
+</div>
+</div></section>
+
+<footer>© 2026 FT Karnaa — Instant Reel Booking Platform</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+function toggleMenu(){
+  document.getElementById('menuDropdown').classList.toggle('open');
+}
+function closeMenu(){
+  document.getElementById('menuDropdown').classList.remove('open');
+}
+document.addEventListener('click',function(e){
+  if(!e.target.closest('.header-actions')) closeMenu();
+});
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const videos = document.querySelectorAll('.reels video');
+
+  videos.forEach(video => {
+    video.muted = true;
+    video.playsInline = true;
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      const video = entry.target;
+
+      if (entry.isIntersecting && entry.intersectionRatio >= 0.55) {
+        video.muted = true;
+        video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
+    });
+  }, {
+    threshold: [0, 0.55, 1]
+  });
+
+  videos.forEach(video => observer.observe(video));
+});
+</script>
+
+
+<script>
+/* Scroll-reactive background lighting */
+(function () {
+  let ticking = false;
+  function updateScrollGlow() {
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+    document.body.style.setProperty('--scroll-glow', String(window.scrollY));
+    document.body.style.setProperty('--scroll-shift', (progress * 34) + '%');
+    ticking = false;
+  }
+  window.addEventListener('scroll', function () {
+    if (!ticking) {
+      window.requestAnimationFrame(updateScrollGlow);
+      ticking = true;
+    }
+  }, { passive: true });
+  updateScrollGlow();
+})();
+</script>
+
+
+
+
+
+<script>
+/* Cinematic depth scroll: foreground moves gently against the fixed atmosphere. */
+(() => {
+  const root = document.documentElement;
+  const hero = document.querySelector('.hero');
+  const depthCards = [...document.querySelectorAll('.reel, .review-card')];
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let busy = false;
+  function updateDepth() {
+    const vh = window.innerHeight || 1;
+    const sy = window.scrollY || 0;
+    if (hero) hero.style.setProperty('--hero-parallax', `${Math.min(sy, vh) * .19}px`);
+    depthCards.forEach(card => {
+      const rect = card.getBoundingClientRect();
+      const center = rect.top + rect.height / 2;
+      const offset = (center - vh * .52) / vh;
+      const y = Math.max(-13, Math.min(13, offset * -11));
+      card.style.setProperty('--card-y', `${y}px`);
+      card.style.setProperty('--card-rx', `${Math.max(-1.2, Math.min(1.2, offset * -1.1))}deg`);
+    });
+    busy = false;
+  }
+  function requestUpdate() { if (!busy) { busy = true; requestAnimationFrame(updateDepth); } }
+  window.addEventListener('scroll', requestUpdate, {passive:true});
+  window.addEventListener('resize', requestUpdate, {passive:true});
+  if (!reduced) requestUpdate();
+  document.querySelectorAll('.reel,.review-card').forEach(card => {
+    card.addEventListener('pointermove', e => {
+      if (reduced || e.pointerType !== 'mouse') return;
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX-r.left)/r.width-.5;
+      const y = (e.clientY-r.top)/r.height-.5;
+      card.style.transform = `translate3d(0,var(--card-y,0px),0) perspective(900px) rotateY(${x*3}deg) rotateX(${-y*3}deg)`;
+    });
+    card.addEventListener('pointerleave', () => { card.style.transform = ''; requestUpdate(); });
+  });
+})();
+</script>
+
+<script>
+/* Smooth section reveals without a visible scroll indicator or particle overlay */
+(() => {
+  const targets = document.querySelectorAll('.hero .wrap,.title,.reel,.review-card,.founder-contact .wrap > div');
+  targets.forEach(el => el.classList.add('reveal-on-scroll'));
+  if (!('IntersectionObserver' in window)) {
+    targets.forEach(el => el.classList.add('is-visible'));
+    return;
+  }
+  const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('is-visible');
+      observer.unobserve(entry.target);
+    }
+  }), { threshold: .12 });
+  targets.forEach(el => observer.observe(el));
+})();
+</script>
+
+<script>
+/* Cinematic film-strip / roller motion. Every .reel added to #reelsTrack is measured automatically. */
+(function () {
+  const section = document.getElementById('reelShowcase');
+  const stage = section && section.querySelector('.reel-sticky-stage');
+  const track = document.getElementById('reelsTrack');
+  if (!section || !stage || !track) return;
+
+  let travel = 0;
+  let sectionTop = 0;
+  let sectionHeight = 0;
+  let ticking = false;
+  let resizeObserver;
+
+  function measure() {
+    const viewportWidth = Math.min(1160, window.innerWidth - 36);
+    const styles = getComputedStyle(track);
+    const gap = parseFloat(styles.columnGap || styles.gap) || 0;
+    travel = Math.max(0, track.scrollWidth - viewportWidth);
+    sectionTop = section.getBoundingClientRect().top + window.scrollY;
+    // Give the visitor enough vertical scroll distance to travel through every reel.
+    sectionHeight = window.innerHeight + travel;
+    section.style.height = sectionHeight + 'px';
+    update();
+  }
+
+  function update() {
+    ticking = false;
+    const distance = Math.max(1, sectionHeight - window.innerHeight);
+    const progress = Math.min(1, Math.max(0, (window.scrollY - sectionTop) / distance));
+    const x = -travel * progress;
+    track.style.transform = `translate3d(${x}px,0,0)`;
+
+    const cards = track.querySelectorAll('.reel');
+    const trackStyles = getComputedStyle(track);
+    const gap = parseFloat(trackStyles.columnGap || trackStyles.gap) || 0;
+    const viewportCenter = Math.min(1160, window.innerWidth - 36) / 2;
+
+    cards.forEach((card, index) => {
+      const cardWidth = card.getBoundingClientRect().width;
+      const center = index * (cardWidth + gap) + cardWidth / 2 + x;
+      const delta = (center - viewportCenter) / Math.max(1, viewportCenter);
+      // The card gently rolls in 3D as it crosses the viewing window.
+      const rotateY = Math.max(-13, Math.min(13, delta * 8));
+      const rotateX = Math.max(-2.5, Math.min(2.5, Math.abs(delta) * 1.6));
+      const depth = Math.max(-65, 28 - Math.abs(delta) * 42);
+      const scale = Math.max(.91, 1 - Math.max(0, Math.abs(delta) - .65) * .055);
+      card.style.transform = `perspective(1200px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(${depth}px) scale(${scale})`;
+      card.style.opacity = String(Math.max(.48, 1 - Math.max(0, Math.abs(delta) - 1) * .38));
+    });
+  }
+
+  function requestUpdate() {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }
+
+  window.addEventListener('scroll', requestUpdate, { passive: true });
+  window.addEventListener('resize', measure);
+  if ('ResizeObserver' in window) {
+    resizeObserver = new ResizeObserver(measure);
+    resizeObserver.observe(track);
+    // Also re-measure when new reel cards are inserted or existing cards are edited.
+    const mutationObserver = new MutationObserver(measure);
+    mutationObserver.observe(track, { childList: true, subtree: true, attributes: true });
+  }
+  if (document.readyState === 'complete') measure();
+  else window.addEventListener('load', measure, { once: true });
+  window.addEventListener('pageshow', measure);
+})();
+</script>
+
+</body>
+</html>

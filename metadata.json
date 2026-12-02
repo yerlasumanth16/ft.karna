@@ -1,0 +1,6 @@
+{
+  "name": "FT Karnaa",
+  "description": "FT Karnaa Instant Reel Booking Platform with Cashfree Payments and Supabase Synchronization.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FT Karnaa | Track Status</title>
+<script>(function(){try{var f=window.fetch;var d=Object.getOwnPropertyDescriptor(window,'fetch')||Object.getOwnPropertyDescriptor(Window.prototype,'fetch');if(d&&d.configurable!==false&&(!d.writable||!d.set)){Object.defineProperty(window,'fetch',{configurable:true,enumerable:true,get:function(){return f;},set:function(fn){if(typeof fn==='function')f=fn;}});}}catch(_){}})();</script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#000;color:#fff;font-family:Arial,Helvetica,sans-serif}.wrap{width:min(760px,calc(100% - 32px));margin:auto}header{height:86px;display:flex;align-items:center;justify-content:space-between;padding:0 30px;border-bottom:1px solid #181818}header img{width:150px;max-height:60px;object-fit:contain}.back{background:#ff1018;color:#fff;text-decoration:none;font-size:14px;font-weight:900;padding:12px 18px;border-radius:8px;display:inline-block}.back:hover{background:#df0910}.page-exit{animation:pageExit .45s ease forwards}@keyframes pageExit{from{opacity:1;transform:translateX(0)}to{opacity:0;transform:translateX(40px)}}main{padding:70px 0}.card{background:#111;border:1px solid #292929;border-radius:18px;padding:30px;box-shadow:0 15px 40px #000}.eyebrow{color:#ff1018;font-size:11px;font-weight:900;letter-spacing:.15em;text-transform:uppercase}.card h1{font-size:42px;margin:8px 0}.sub{color:#888;line-height:1.6;margin-bottom:28px}.track-form{display:flex;gap:10px}.track-form input{flex:1;background:#050505;color:#fff;border:1px solid #333;border-radius:8px;padding:15px;outline:none;text-transform:uppercase}.track-form input:focus{border-color:#ff1018}.track-form button{background:#ff1018;color:#fff;border:0;border-radius:8px;padding:0 22px;font-weight:900;cursor:pointer}.result{display:none;margin-top:25px;padding:22px;background:#080808;border:1px solid #292929;border-radius:12px}.result.show{display:block}.ref{font-size:26px;font-weight:900;color:#ff1018;letter-spacing:.08em}.status-row{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0 18px}.status{display:inline-block;padding:8px 12px;border-radius:999px;background:#1b0708;border:1px solid #ff1018;color:#fff;font-weight:800;font-size:12px}.status.paid{background:#062814;border-color:#19c37d;color:#4df0a8}.details{display:grid;grid-template-columns:1fr 1fr;gap:10px}.item{padding:12px;background:#111;border:1px solid #242424;border-radius:8px}.item span{display:block;color:#777;font-size:10px;font-weight:900;letter-spacing:.1em;margin-bottom:5px}.item strong{font-size:14px}.error{display:none;margin-top:20px;color:#ff5555;font-weight:700}.error.show{display:block}.hint{margin-top:18px;color:#777;font-size:13px}@media(max-width:600px){header{padding:0 18px}.card{padding:22px}.card h1{font-size:32px}.track-form{flex-direction:column}.track-form button{padding:14px}.details{grid-template-columns:1fr}}
+</style>
+<script>
+const SUPABASE_URL = 'https://xvljgiwtrbpzlytbkyre.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_ZyrntC89g9TgCpn8L0q8ZQ_PQh7pWAL';
+</script>
+</head>
+<body>
+<header><a href="karna2.html"><img src="ftkarna.PNG" alt="FT Karnaa"></a><a class="back" href="karna2.html" onclick="animateBack(event)">← BACK</a></header>
+<main><div class="wrap"><div class="card"><div class="eyebrow">FT Karnaa Booking</div><h1>Track Status</h1><p class="sub">Enter your booking reference number to track your creator assignment, payment status, and booking status.</p><form class="track-form" id="trackForm"><input id="trackingId" required placeholder="Example: FT-26-A12" aria-label="Tracking ID"><button type="submit">TRACK STATUS</button></form><div class="error" id="error">Tracking ID not found. Please check your reference number and try again.</div><div class="result" id="result"><div class="eyebrow">Tracking ID</div><div class="ref" id="ref"></div><div class="status-row"><div class="status" id="status"></div><div class="status" id="paymentStatusBadge"></div></div><div class="details"><div class="item"><span>BOOKING STATUS</span><strong id="bookingStatusText"></strong></div><div class="item"><span>PAYMENT STATUS</span><strong id="paymentStatusText"></strong></div><div class="item"><span>CREATOR</span><strong id="creator"></strong></div><div class="item"><span>REEL PACKAGE</span><strong id="reels"></strong></div><div class="item"><span>BOOKING DATE</span><strong id="date"></strong></div><div class="item"><span>TIME</span><strong id="time"></strong></div><div class="item"><span>EVENT</span><strong id="event"></strong></div><div class="item"><span>AMOUNT</span><strong id="price"></strong></div></div><p class="hint">Keep your tracking ID safe. Your creator and status information are updated live from Supabase as the booking progresses.</p></div></div></div></main>
+<script>
+const form=document.getElementById('trackForm'),input=document.getElementById('trackingId'),result=document.getElementById('result'),error=document.getElementById('error');
+const reelPackageMap = {1499:'1 Reel',2999:'2 Reels',4499:'3 Reels',5999:'4 Reels','1':'1 Reel','2':'2 Reels','3':'3 Reels','4':'4 Reels'};
+
+function derivePaymentStatus(b){
+  if (b.payment_status) return b.payment_status;
+  if (b.status === 'Confirmed' || b.status === 'Payment Completed') return 'Paid';
+  if (b.status === 'Payment Failed') return 'Failed';
+  return 'Pending';
+}
+
+async function showBooking(id){
+  const ref=id.trim().toUpperCase();
+  if(!ref) return false;
+
+  try {
+    const response=await fetch(SUPABASE_URL+'/rest/v1/bookings?reference=eq.'+encodeURIComponent(ref)+'&select=*',{
+      method:'GET',
+      headers:{
+        'apikey':SUPABASE_KEY,
+        'Authorization':'Bearer '+SUPABASE_KEY
+      }
+    });
+
+    if(!response.ok){
+      const errorText=await response.text();
+      console.error('Supabase tracking error:',response.status,errorText);
+      error.textContent='Database error ('+response.status+'): '+errorText;
+      result.classList.remove('show');
+      error.classList.add('show');
+      return false;
+    }
+
+    const rows=await response.json();
+    if(!rows.length){
+      result.classList.remove('show');
+      error.textContent='Reference number not found. Please check your reference number and try again.';
+      error.classList.add('show');
+      return false;
+    }
+
+    const b=rows[0];
+    const bStatus = b.status || 'Pending Payment';
+    const pStatus = derivePaymentStatus(b);
+
+    error.classList.remove('show');
+    document.getElementById('ref').textContent=b.reference;
+    document.getElementById('status').textContent='BOOKING: '+bStatus.toUpperCase();
+
+    const pBadge = document.getElementById('paymentStatusBadge');
+    pBadge.textContent='PAYMENT: '+pStatus.toUpperCase();
+    if(pStatus.toLowerCase()==='paid'){
+      pBadge.classList.add('paid');
+    } else {
+      pBadge.classList.remove('paid');
+    }
+
+    document.getElementById('bookingStatusText').textContent=bStatus;
+    document.getElementById('paymentStatusText').textContent=pStatus;
+    document.getElementById('creator').textContent=b.creator||'Pending assignment';
+    document.getElementById('reels').textContent=(b.reels?(reelPackageMap[b.reels]||b.reels):'—');
+    document.getElementById('date').textContent=b.booking_date||'—';
+    document.getElementById('time').textContent=b.booking_time||'—';
+    document.getElementById('event').textContent=b.event||'—';
+    document.getElementById('price').textContent=b.price||(b.payment_amount?'₹'+b.payment_amount+'/-':'—');
+    result.classList.add('show');
+    return true;
+  } catch(err) {
+    console.error('Supabase tracking connection error:',err);
+    error.textContent='Unable to connect to the booking database.';
+    result.classList.remove('show');
+    error.classList.add('show');
+    return false;
+  }
+}
+
+form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  await showBooking(input.value.trim().toUpperCase());
+});
+
+window.addEventListener('DOMContentLoaded', function(){
+  const params = new URLSearchParams(window.location.search);
+  const queryId = params.get('id') || params.get('ref');
+  const last = queryId || localStorage.getItem('ftKarnaLastReference');
+  if(last){
+    input.value = last.toUpperCase();
+    showBooking(last);
+  }
+});
+
+function animateBack(e){
+  e.preventDefault();
+  const homeUrl = new URL('karna2.html', window.location.href).href;
+  document.body.classList.add('page-exit');
+  setTimeout(function(){
+    window.location.assign(homeUrl);
+  },450);
+}
+</script>
+</body>
+</html>

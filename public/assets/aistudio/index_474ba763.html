@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FT Karnaa | Instant Reel Booking</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:#fff;font-family:Arial,Helvetica,sans-serif}
+button,input,select,textarea{font:inherit}
+.wrap{width:min(1160px,calc(100% - 36px));margin:auto}
+
+/* RIGHT-ALIGNED BRAND HEADER */
+header{
+  height:96px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 42px;
+  border-bottom:1px solid #181818;
+  background:#000;
+}
+.header-actions{display:flex;align-items:center;gap:10px;position:relative}
+.menu-btn{background:#ff1018;color:#fff;border:0;border-radius:8px;padding:12px 18px;font-weight:900;cursor:pointer}
+.menu-btn:hover{background:#df0910}
+.menu-dropdown{display:none;position:absolute;right:0;top:52px;width:190px;background:#111;border:1px solid #333;border-radius:10px;overflow:hidden;z-index:1000;box-shadow:0 10px 30px #000}
+.menu-dropdown.open{display:block}
+.menu-dropdown a{display:block;color:#fff;text-decoration:none;padding:14px 16px;border-bottom:1px solid #222;font-weight:700}
+.menu-dropdown a:hover{background:#ff1018}
+header img{
+  width:180px;
+  max-height:70px;
+  object-fit:contain;
+}
+
+/* HERO */
+.hero{
+  text-align:center;
+  padding:100px 0 90px;
+  background:radial-gradient(circle,rgba(255,0,10,.13),transparent 40%);
+}
+h1{font-size:clamp(44px,7vw,78px);line-height:.96;letter-spacing:-.06em;margin:0}
+h1 span{color:#ff1018}
+.hero p{max-width:680px;margin:25px auto 30px;color:#aaa;font-size:18px;line-height:1.7}
+.book{background:#ff1018;color:#fff;border:0;border-radius:9px;padding:16px 34px;font-weight:900;cursor:pointer}
+.book:hover{background:#df0910}
+
+/* REELS */
+section{padding:75px 0}
+.title{text-align:center;margin-bottom:32px}
+.title small{color:#ff1018;font-weight:900;letter-spacing:.15em;text-transform:uppercase}
+.title h2{font-size:clamp(30px,4vw,48px);margin:8px 0}
+.title p{color:#888}
+.reels{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.reel{background:#111;border:1px solid #282828;border-radius:15px;overflow:hidden}
+.preview{aspect-ratio:9/14;display:grid;place-items:center;position:relative;overflow:hidden;background:linear-gradient(145deg,#ff1018,#171717 58%,#303030)}
+.reel:nth-child(2) .preview{background:linear-gradient(145deg,#222,#ff1018,#151515)}
+.reel:nth-child(3) .preview{background:linear-gradient(145deg,#111,#444,#ff1018)}
+.reel:nth-child(4) .preview{background:linear-gradient(145deg,#ff1018,#222)}
+.preview video{width:100%;height:100%;display:block;object-fit:cover;background:#000}.play{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:#000b;border:1px solid #fff8;font-size:22px}
+.label{position:absolute;bottom:12px;left:12px;background:#000b;padding:6px 9px;border-radius:6px;font-size:11px;font-weight:900}
+.info{padding:15px}.info strong{font-size:15px}.info span{display:block;color:#888;font-size:12px;margin-top:5px}
+
+/* BOOKING FORM */
+#booking{display:none;background:#090909;border-top:1px solid #222;border-bottom:1px solid #222}
+#booking.open{display:block}
+.form{max-width:850px;margin:auto;background:#111;border:1px solid #292929;border-radius:18px;padding:28px}
+.formtop{display:flex;justify-content:space-between;margin-bottom:25px}
+.formtop h2{margin:0;font-size:30px}.formtop p{color:#888;margin:6px 0}
+.close{background:#181818;border:1px solid #333;color:#aaa;border-radius:8px;width:38px;height:38px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:block;color:#aaa;font-size:11px;font-weight:900;margin-bottom:7px;letter-spacing:.07em}
+input,select,textarea{width:100%;background:#050505;color:#fff;border:1px solid #303030;border-radius:8px;padding:13px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#ff1018}
+textarea{min-height:110px;resize:vertical}.full{grid-column:1/-1}
+.submit{width:100%;margin-top:20px;background:#ff1018;color:#fff;border:0;border-radius:8px;padding:15px;font-weight:900;cursor:pointer}
+
+/* FOOTER */
+footer{border-top:1px solid #181818;padding:30px;text-align:center;color:#666;font-size:12px}
+.toast{position:fixed;right:20px;bottom:20px;background:#fff;color:#000;padding:14px 18px;border-radius:9px;font-weight:800;opacity:0;transform:translateY(20px);transition:.2s}
+.toast.show{opacity:1;transform:none}
+
+@media(max-width:900px){.reels{grid-template-columns:1fr 1fr}}
+@media(max-width:650px){
+  header{height:82px;padding:0 18px}
+  .menu-btn{padding:10px 14px}
+  .menu-dropdown{right:0;width:170px}
+  .header-actions{display:flex;align-items:center;gap:10px;position:relative}
+.menu-btn{background:#ff1018;color:#fff;border:0;border-radius:8px;padding:12px 18px;font-weight:900;cursor:pointer}
+.menu-btn:hover{background:#df0910}
+.menu-dropdown{display:none;position:absolute;right:0;top:52px;width:190px;background:#111;border:1px solid #333;border-radius:10px;overflow:hidden;z-index:1000;box-shadow:0 10px 30px #000}
+.menu-dropdown.open{display:block}
+.menu-dropdown a{display:block;color:#fff;text-decoration:none;padding:14px 16px;border-bottom:1px solid #222;font-weight:700}
+.menu-dropdown a:hover{background:#ff1018}
+header img{width:145px}
+  .reels,.grid{grid-template-columns:1fr}
+  .full{grid-column:auto}
+  .form{padding:20px}
+}
+
+/* FOUNDER + CONTACT */
+.founder-contact{padding:80px 0;background:#050505;border-top:1px solid #181818}
+.founder-card{max-width:950px;margin:auto;display:grid;grid-template-columns:360px 1fr;gap:35px;align-items:center;background:#111;border:1px solid #292929;border-radius:20px;padding:24px;overflow:hidden}
+.founder-image-wrap{border-radius:15px;overflow:hidden;background:#000;aspect-ratio:4/5}
+.founder-image-wrap img{width:100%;height:100%;display:block;object-fit:cover}
+.founder-info{padding:10px 12px}
+.founder-badge{display:inline-block;color:#ff1018;font-size:11px;font-weight:900;letter-spacing:.16em;border:1px solid #ff1018;border-radius:999px;padding:7px 11px}
+.founder-info h3{font-size:38px;margin:15px 0 4px}
+.founder-info .role{color:#ff1018;font-weight:900;margin:0 0 16px}
+.founder-text{color:#999;line-height:1.7;max-width:520px}
+.contact-details{margin-top:25px;display:grid;gap:14px}
+.contact-item{background:#080808;border:1px solid #242424;border-radius:10px;padding:13px 15px}
+.contact-item span{display:block;color:#777;font-size:10px;font-weight:900;letter-spacing:.12em;margin-bottom:5px}
+.contact-item strong{font-size:14px}
+.contact-item a{color:#fff;text-decoration:none}.contact-item a:hover{color:#ff1018}
+@media(max-width:700px){.founder-card{grid-template-columns:1fr;padding:18px}.founder-image-wrap{max-width:420px;margin:auto}.founder-info{padding:5px}.founder-info h3{font-size:32px}}
+
+
+.reviews{padding:80px 0;background:#050505}
+.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.review-card{background:#111;border:1px solid #292929;border-radius:18px;padding:25px;transition:.3s}
+.review-card:hover{transform:translateY(-8px);border-color:#ff1018}
+.review-stars{color:#FFD700;font-size:22px;margin-bottom:15px}
+.client{display:flex;align-items:center;gap:15px;margin-top:20px}.client img{width:60px;height:60px;border-radius:50%;background:#333}
+@media(max-width:900px){.review-grid{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+
+<header>
+  <a href="#" aria-label="FT Karnaa home">
+    <img src="ftkarna.PNG" alt="FT Karnaa">
+  </a>
+  <div class="header-actions">
+    <button class="menu-btn" type="button" onclick="toggleMenu()">MENU ☰</button>
+    <nav class="menu-dropdown" id="menuDropdown">
+      <a href="#" onclick="closeMenu()">HOME</a>
+      <a href="package.html" onclick="closeMenu()">PACKAGES</a>
+      <a href="booking status.html">MY BOOKINGS</a>
+      <a href="track.html">TRACK STATUS</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>Book a CREATOR <br><span>Make it VIRAL .</span></h1>
+    <p>FT Karnaa connects brands with ready-to-create talent. Pick your creator, choose your reel style, lock the slot and get your content moving — instantly..</p>
+    <button class="book" onclick="window.location.href='booking slot.html'">BOOK A SLOT</button>
+  </div>
+</section>
+
+
+
+<section>
+  <div class="wrap">
+    <div class="title">
+      <small>Creator Work</small>
+      <h2>Instant Reels crafted by our Creators.</h2>
+      <p>We Craft it in 10 Minutes.</p>
+    </div>
+    <div class="reels">
+      <div class="reel"><div class="preview"><video controls autoplay muted playsinline preload="metadata"><source src="Festival Shoot.MP4" type="video/mp4">Your browser does not support this video.</video></div><div class="info"><strong>FESTIVAL REEL</strong></div></div>
+<div class="reel"><div class="preview"><video controls autoplay muted playsinline preload="metadata" ><source src="Car shoot.MP4">Your browser does not support this video.</video></div><div class="info"><strong>CAR DELIVERY REEL</strong></div></div>
+<div class="reel"><div class="preview"><video controls autoplay muted playsinline preload="metadata" ><source src="Wedding shoot.MP4">Your browser does not support this video.</video></div><div class="info"><strong>WEDDING REEL</strong></div></div>
+
+<div class="reel"><div class="preview"><video controls autoplay muted playsinline preload="metadata" ><source src="Birthday Shoot.MP4">Your browser does not support this video.</video></div><div class="info"><strong>BIRTHDAY REEL</strong></div></div>
+
+
+
+    </div>
+  </div>
+</section>
+
+
+
+<section class="reviews"><div class="wrap"><div class="title"><small>CLIENT REVIEWS</small><h2>Stories From Our Happy Clients</h2><p>Trusted by brands and businesses.</p></div>
+<div class="review-grid">
+<div class="review-card"><div class="review-stars">★★★★★</div><p>Thank you @ft.karnaa__ for wonderful shoot..</p><div class="client"><div><h4>Tarun Kumar</h4><span>Bike Delivery Client</span></div></div></div>
+<div class="review-card"><div class="review-stars">★★★★★</div><p>Thank you @ft.karnaa__ for the beautiful shoot and you created the very beautiful memories..</p><div class="client"><div><h4>AKhil & Chandana</h4><span>Wedding Client</span></div></div></div>
+<div class="review-card"><div class="review-stars">★★★★★</div><p>Thank you @ft.karnaa__ YOU Created unforgottable Memories..          
+
+
+</p><div class="client"><div><h4>Sabiha</h4><span>Birthday Client </span></div></div></div>
+</div></div></section>
+
+
+<section class="founder-contact" id="contact">
+<div class="wrap">
+<div style="max-width:900px;margin:auto;padding:40px 20px;text-align:center;background:#000;">
+<h2 style="font-size:46px;margin-bottom:10px;">READY TO CREATE YOUR NEXT REEL?</h2>
+<p style="color:#aaa;font-size:18px;margin-bottom:35px;">Follow FT.Karna and contact us for bookings.</p>
+<div style="display:grid;gap:18px;max-width:650px;margin:auto;">
+<a href="https://instagram.com/ft.karnaa__" style="display:block;background:#111;border:1px solid #333;color:#fff;text-decoration:none;padding:18px;border-radius:14px;">📷 Follow us on Instagram<br><strong>@ft.karnaa__</strong></a>
+<a href="mailto:ft.karnaa@gmail.com" style="display:block;background:#111;border:1px solid #333;color:#fff;text-decoration:none;padding:18px;border-radius:14px;">📧 Email Us<br><strong>ft.karnaa@gmail.com</strong></a>
+<a href="tel:+919992441551" style="display:block;background:#111;border:1px solid #333;color:#fff;text-decoration:none;padding:18px;border-radius:14px;">📞 Contact Us<br><strong>+91 99924 41551</strong></a>
+</div>
+</div></section>
+
+<footer>© 2026 FT Karnaa — Instant Reel Booking Platform</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+function toggleMenu(){
+  document.getElementById('menuDropdown').classList.toggle('open');
+}
+function closeMenu(){
+  document.getElementById('menuDropdown').classList.remove('open');
+}
+document.addEventListener('click',function(e){
+  if(!e.target.closest('.header-actions')) closeMenu();
+});
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const videos = document.querySelectorAll('.reels video');
+
+  videos.forEach(video => {
+    video.muted = true;
+    video.playsInline = true;
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      const video = entry.target;
+
+      if (entry.isIntersecting && entry.intersectionRatio >= 0.55) {
+        video.muted = true;
+        video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
+    });
+  }, {
+    threshold: [0, 0.55, 1]
+  });
+
+  videos.forEach(video => observer.observe(video));
+});
+</script>
+
+</body>
+</html>

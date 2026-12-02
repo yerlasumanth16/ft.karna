@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FT Karnaa | My Bookings</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#000;color:#fff;font-family:Arial,Helvetica,sans-serif}.wrap{width:min(1000px,calc(100% - 32px));margin:auto}
+header{height:86px;display:flex;align-items:center;justify-content:space-between;padding:0 30px;border-bottom:1px solid #181818}header img{width:150px;max-height:60px;object-fit:contain}.back{background:#ff1018;color:#fff;text-decoration:none;border-radius:8px;padding:12px 18px;font-weight:900;display:inline-block}.back:hover{background:#df0910}.page-exit{animation:pageExit .45s ease forwards}@keyframes pageExit{from{opacity:1;transform:translateX(0)}to{opacity:0;transform:translateX(40px)}}
+main{padding:65px 0}.eyebrow{color:#ff1018;font-size:11px;font-weight:900;letter-spacing:.15em;text-transform:uppercase}.head{margin-bottom:28px}.head h1{font-size:42px;margin:8px 0}.head p{color:#888;line-height:1.6}
+.list{display:grid;gap:16px}.booking{background:#111;border:1px solid #292929;border-radius:16px;padding:22px}.top{display:flex;justify-content:space-between;gap:15px;align-items:flex-start}.ref{color:#ff1018;font-size:22px;font-weight:900;letter-spacing:.06em}.status{display:inline-block;padding:7px 10px;border:1px solid #ff1018;border-radius:999px;background:#180708;font-size:11px;font-weight:900}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}.item{background:#080808;border:1px solid #242424;border-radius:9px;padding:12px}.item span{display:block;color:#777;font-size:9px;font-weight:900;letter-spacing:.1em;margin-bottom:5px}.item strong{font-size:13px}.actions{margin-top:17px;display:flex;gap:10px;flex-wrap:wrap}.btn{display:inline-block;text-decoration:none;background:#ff1018;color:#fff;padding:10px 14px;border-radius:8px;font-weight:900;font-size:12px}.btn.alt{background:#181818;border:1px solid #333}.empty{background:#111;border:1px dashed #333;border-radius:16px;padding:35px;text-align:center;color:#888}.empty h2{color:#fff;margin-top:0}.empty a{display:inline-block;margin-top:12px;background:#ff1018;color:#fff;text-decoration:none;padding:12px 18px;border-radius:8px;font-weight:900}
+@media(max-width:700px){header{padding:0 18px}.head h1{font-size:34px}.top{flex-direction:column}.grid{grid-template-columns:1fr 1fr}}@media(max-width:450px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><a href="karna2.html"><img src="ftkarna.PNG" alt="FT Karnaa"></a><a class="back" href="karna2.html" onclick="animateBack(event)">← BACK</a></header>
+<main><div class="wrap"><div class="head"><div class="eyebrow"></div><h1>My Bookings</h1><p>View your booked slots, reference numbers, payment details and current creator status.</p></div><div id="bookings" class="list"></div></div></main>
+<script>
+const reelNames={1499:'1 Reel',2999:'2 Reels',4499:'3 Reels',5999:'4 Reels'};
+const list=document.getElementById('bookings');
+function loadBookings(){
+  const bookings=[];
+  for(let i=0;i<localStorage.length;i++){
+    const key=localStorage.key(i);
+    if(!key || !key.startsWith('ftKarnaBooking_')) continue;
+    try{const b=JSON.parse(localStorage.getItem(key));if(b&&b.reference) bookings.push(b)}catch(e){}
+  }
+  bookings.sort((a,b)=>new Date(b.createdAt||0)-new Date(a.createdAt||0));
+  if(!bookings.length){list.innerHTML='<div class="empty"><h2>No bookings yet</h2><p>Your confirmed bookings will appear here after you complete a booking and receive a reference number.</p><a href="booking slot.html">BOOK A SLOT</a></div>';return}
+  list.innerHTML=bookings.map(b=>`<article class="booking"><div class="top"><div><div class="eyebrow">Reference Number</div><div class="ref">${esc(b.reference)}</div></div><div class="status">${esc(b.status||'Booking Received')}</div></div><div class="grid"><div class="item"><span>NAME</span><strong>${esc(b.name||'—')}</strong></div><div class="item"><span>EVENT</span><strong>${esc(b.event||'—')}</strong></div><div class="item"><span>REELS</span><strong>${esc(reelNames[b.reels]||b.reels||'—')}</strong></div><div class="item"><span>DATE</span><strong>${esc(b.date||'—')}</strong></div><div class="item"><span>TIME</span><strong>${esc(b.time||'—')}</strong></div><div class="item"><span>AMOUNT</span><strong>${esc(b.price||'—')}</strong></div><div class="item"><span>PAYMENT</span><strong>${esc(b.paymentMethod||'—')}</strong></div><div class="item"><span>CREATOR</span><strong>${esc(b.creator||'Pending assignment')}</strong></div><div class="item"><span>CONTACT</span><strong>${esc(b.contact||'—')}</strong></div></div><div class="actions"><a class="btn" href="track-status.html?id=${encodeURIComponent(b.reference)}">TRACK STATUS</a><a class="btn alt" href="mailto:ft.karnaa@gmail.com?subject=${encodeURIComponent('Booking '+b.reference)}">CONTACT ADMIN</a></div></article>`).join('');
+}
+function esc(v){return String(v).replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));}
+loadBookings();
+function animateBack(e){
+  e.preventDefault();
+  const homeUrl = new URL('karna2.html', window.location.href).href;
+  document.body.classList.add('page-exit');
+  setTimeout(function(){
+    window.location.assign(homeUrl);
+  },450);
+}
+</script>
+</body></html>

@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FT Karnaa | Book a Slot</title>
+<script>(function(){try{var f=window.fetch;var d=Object.getOwnPropertyDescriptor(window,'fetch')||Object.getOwnPropertyDescriptor(Window.prototype,'fetch');if(d&&d.configurable!==false&&(!d.writable||!d.set)){Object.defineProperty(window,'fetch',{configurable:true,enumerable:true,get:function(){return f;},set:function(fn){if(typeof fn==='function')f=fn;}});}}catch(_){}})();</script>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:#fff;font-family:Arial,Helvetica,sans-serif}
+.wrap{width:min(900px,calc(100% - 36px));margin:auto}
+header{height:82px;display:flex;align-items:center;justify-content:space-between;padding:0 30px;border-bottom:1px solid #181818}
+header img{width:150px;max-height:60px;object-fit:contain}
+.header-back{background:#ff1018;color:#fff;text-decoration:none;border:0;border-radius:8px;padding:12px 18px;font-weight:900;cursor:pointer}
+.header-back:hover{background:#df0910}
+.page-exit{animation:pageExit .45s ease forwards}
+@keyframes pageExit{from{opacity:1;transform:translateX(0)}to{opacity:0;transform:translateX(40px)}}
+main{padding:65px 0}
+.form{background:#111;border:1px solid #292929;border-radius:18px;padding:30px}
+h1{margin:0 0 8px;font-size:42px}
+.sub{color:#888;margin:0 0 28px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+label{display:block;color:#aaa;font-size:11px;font-weight:900;margin-bottom:7px;letter-spacing:.07em}
+input,select,textarea{width:100%;background:#050505;color:#fff;border:1px solid #303030;border-radius:8px;padding:13px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#ff1018}
+textarea{min-height:130px;resize:vertical}
+.full{grid-column:1/-1}
+.submit,.paybtn{width:100%;margin-top:22px;background:#ff1018;color:#fff;border:0;border-radius:8px;padding:16px;font-weight:900;cursor:pointer}
+.paybtn{margin-top:10px}
+.paybtn:disabled{opacity:.6;cursor:not-allowed}
+.paybtn-secondary{background:#181818;border:1px solid #333;color:#fff}
+.paybtn-secondary:hover{border-color:#ff1018}
+.hidden{display:none}
+.pricebox{margin-top:20px;padding:16px 18px;background:#090909;border:1px solid #292929;border-radius:12px;display:flex;justify-content:space-between;align-items:center}
+.pricebox span{color:#aaa;font-size:13px}
+.price{font-size:25px;font-weight:900;color:#ff1018}
+.payment{margin-top:28px;padding:24px;background:#090909;border:1px solid #292929;border-radius:14px}
+.payment h2{margin:0 0 7px}
+.payment p{color:#888}
+.paybox{padding:18px;background:#050505;border-radius:10px;border:1px solid #252525}
+.paybox strong{display:block;margin-bottom:8px}
+.pay-amount{margin:12px 0;padding:12px;border-radius:8px;background:#180708;color:#ff1018;font-size:24px;font-weight:900;text-align:center}
+.success{margin-top:28px;padding:25px;background:#090909;border:1px solid #ff1018;border-radius:14px;text-align:center}
+.status-banner{margin-top:24px;padding:22px;background:#090909;border:1px solid #333;border-radius:14px;text-align:center}
+.status-banner.failed{border-color:#ff4444}
+.status-banner.pending{border-color:#f5a623}
+.badge-row{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:14px 0}
+.status-pill{display:inline-block;padding:7px 14px;border-radius:999px;font-size:12px;font-weight:900;letter-spacing:.06em;background:#180708;border:1px solid #ff1018;color:#fff}
+.status-pill.paid{background:#062814;border-color:#19c37d;color:#4df0a8}
+.ref{font-size:30px;font-weight:900;letter-spacing:.08em;color:#ff1018;margin:14px 0}
+.track{color:#aaa;line-height:1.6}
+.confirm-details{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:left;margin:20px 0}
+.confirm-item{background:#111;border:1px solid #242424;border-radius:8px;padding:11px 13px}
+.confirm-item span{display:block;color:#777;font-size:10px;font-weight:900;letter-spacing:.1em;margin-bottom:4px}
+.confirm-item strong{font-size:13px;color:#fff}
+.action-links{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:18px}
+.action-link{display:inline-block;text-decoration:none;background:#ff1018;color:#fff;padding:12px 18px;border-radius:8px;font-weight:900;font-size:13px}
+.action-link.alt{background:#181818;border:1px solid #333}
+@media(max-width:650px){
+header{padding:0 18px}
+.grid,.confirm-details{grid-template-columns:1fr}
+.full{grid-column:auto}
+.form{padding:20px}
+h1{font-size:32px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<a href="karna2.html" aria-label="FT Karnaa home">
+<img src="ftkarna.PNG" alt="FT Karnaa">
+</a>
+<a class="header-back" href="karna2.html" onclick="animateBack(event)">← BACK</a>
+</header>
+
+<main>
+<div class="wrap">
+
+<div class="form">
+
+<h1>Booking Form</h1>
+<p class="sub">Tell us about your reel requirements and preferred slot.</p>
+
+<form id="slotForm">
+
+<div class="grid">
+
+<div>
+<label>FULL NAME *</label>
+<input name="fullName" required placeholder="Your full name">
+</div>
+
+<div>
+<label>CONTACT NUMBER *</label>
+<input name="contact" required type="tel" placeholder="+91 XXXXX XXXXX">
+</div>
+
+<div>
+<label>EMAIL ADDRESS *</label>
+<input name="email" required type="email" placeholder="you@example.com">
+</div>
+
+<div>
+<label>WHAT TYPE OF EVENT? *</label>
+<select name="eventType" required>
+<option value="">Select event</option>
+<option>WEDDING SHOOT</option>
+<option>BIRTHDAY SHOOT</option>
+<option>BIKE DELIVERY SHOOT</option>
+<option>CAR DELIVERY SHOOT</option>
+<option>FESTIVAL REEL</option>
+<option>CINEMATIC REEL SHOOT</option>
+<option>Other</option>
+</select>
+</div>
+
+<div>
+<label>EVENT DATE *</label>
+<input name="date" required type="date">
+</div>
+
+<div>
+<label>EVENT TIME *</label>
+<input name="time" required type="time">
+</div>
+
+<div>
+<label>EVENT LOCATION *</label>
+<input name="location" required placeholder="Enter event location">
+</div>
+
+<div>
+<label>REQUIRED REELS *</label>
+<select name="reels" required>
+<option value="">Select</option>
+<option value="1499">1 Reel</option>
+<option value="2999">2 Reels</option>
+<option value="4499">3 Reels</option>
+<option value="5999">4 Reels</option>
+</select>
+</div>
+
+<div class="full">
+<label>REEL REQUIREMENT / BRIEF *</label>
+<textarea name="brief" required placeholder="Tell us the concept, style, location, script, products, references, deliverables, etc."></textarea>
+</div>
+
+</div>
+
+<div class="pricebox">
+<span>BOOKING PRICE</span>
+<div class="price" id="price">Select reels</div>
+</div>
+
+<button class="submit" type="submit">BOOK A SLOT</button>
+
+</form>
+
+<section id="payment" class="payment hidden">
+
+<h2>Secure Payment</h2>
+<p>Complete your booking payment securely using Cashfree Payments.</p>
+
+<div class="paybox">
+
+<strong>FT Karnaa Booking</strong>
+
+<div class="pay-amount" id="payAmount">Select reels</div>
+
+<button type="button" class="paybtn" id="cashfreeBtn">
+PAY SECURELY WITH CASHFREE
+</button>
+
+<p id="paymentMessage" style="text-align:center;color:#aaa;margin-top:12px">
+Your payment will be verified on the server before your booking is confirmed.
+</p>
+
+</div>
+</section>
+
+<section id="pendingBanner" class="status-banner pending hidden">
+<h2>Payment Pending Verification</h2>
+<p class="track" id="pendingText">We are checking your payment status with Cashfree. Your booking will be confirmed only after server verification succeeds.</p>
+<div class="ref" id="pendingReference"></div>
+<button type="button" class="paybtn" id="recheckBtn">CHECK PAYMENT STATUS AGAIN</button>
+<button type="button" class="paybtn paybtn-secondary" id="retryFromPendingBtn">RETRY PAYMENT</button>
+</section>
+
+<section id="failedBanner" class="status-banner failed hidden">
+<h2>Payment Not Completed</h2>
+<p class="track" id="failedText">Your payment failed or was cancelled. Your booking remains unconfirmed. You can safely retry payment below.</p>
+<div class="ref" id="failedReference"></div>
+<button type="button" class="paybtn" id="retryPaymentBtn">RETRY PAYMENT SECURELY</button>
+</section>
+
+<section id="success" class="success hidden">
+
+<h2>Booking Confirmed</h2>
+<div class="badge-row">
+  <span class="status-pill paid" id="confirmedPaymentBadge">PAYMENT STATUS: PAID</span>
+  <span class="status-pill" id="confirmedBookingBadge">BOOKING STATUS: CONFIRMED</span>
+</div>
+<p class="track">Your reference number is:</p>
+<div class="ref" id="reference"></div>
+<p class="track">Save this number. Use this number to track your booking status or view in My Bookings.</p>
+
+<div class="confirm-details" id="confirmedDetailsGrid"></div>
+
+<div class="action-links">
+  <a class="action-link" id="trackNowLink" href="track.html">TRACK BOOKING STATUS</a>
+  <a class="action-link alt" href="booking status.html">VIEW MY BOOKINGS</a>
+</div>
+
+</section>
+
+</div>
+</main>
+
+<script src="https://sdk.cashfree.com/js/v3/cashfree.js"></script>
+<script>
+const SUPABASE_URL = 'https://xvljgiwtrbpzlytbkyre.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_ZyrntC89g9TgCpn8L0q8ZQ_PQh7pWAL';
+
+const form = document.getElementById('slotForm');
+const payment = document.getElementById('payment');
+const success = document.getElementById('success');
+const pendingBanner = document.getElementById('pendingBanner');
+const failedBanner = document.getElementById('failedBanner');
+const reelsSelect = document.querySelector('[name="reels"]');
+const priceEl = document.getElementById('price');
+const payAmount = document.getElementById('payAmount');
+const cashfreeBtn = document.getElementById('cashfreeBtn');
+const paymentMessage = document.getElementById('paymentMessage');
+const recheckBtn = document.getElementById('recheckBtn');
+const retryPaymentBtn = document.getElementById('retryPaymentBtn');
+const retryFromPendingBtn = document.getElementById('retryFromPendingBtn');
+
+const prices = {
+  1499:'₹1,499/-',
+  2999:'₹2,999/-',
+  4499:'₹4,499/-',
+  5999:'₹5,999/-'
+};
+
+const reelLabels = {
+  1499:'1 Reel',
+  2999:'2 Reels',
+  4499:'3 Reels',
+  5999:'4 Reels'
+};
+
+let selectedPrice = '';
+let activeReference = '';
+let activeOrderId = '';
+
+function esc(v){
+  return String(v || '').replace(/[&<>'"]/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c];
+  });
+}
+
+function updatePrice(){
+  selectedPrice = prices[reelsSelect.value] || '';
+  priceEl.textContent = selectedPrice || 'Select reels';
+  payAmount.textContent = selectedPrice
+    ? 'Amount to Pay: ' + selectedPrice
+    : 'Select reels';
+}
+
+reelsSelect.addEventListener('change', updatePrice);
+updatePrice();
+
+/* FORM SUBMISSION */
+form.addEventListener('submit', function(e){
+  e.preventDefault();
+  if(!form.reportValidity()) return;
+  updatePrice();
+  failedBanner.classList.add('hidden');
+  pendingBanner.classList.add('hidden');
+  payment.classList.remove('hidden');
+  payment.scrollIntoView({
+    behavior:'smooth',
+    block:'start'
+  });
+});
+
+/* HELPER: CALL BACKEND OR SUPABASE EDGE FUNCTION */
+async function callPaymentEndpoint(endpointName, payload){
+  // Try local backend route first (/api/cashfree/...), then fallback to Supabase Edge Function (/functions/v1/...)
+  try {
+    const localRes = await fetch('/api/' + endpointName, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const contentType = localRes.headers.get('content-type') || '';
+    if (contentType.includes('application/json')) {
+      const localData = await localRes.json();
+      if (localRes.status !== 404) {
+        return { ok: localRes.ok, status: localRes.status, data: localData };
+      }
+    }
+  } catch (_) {
+    // Fallback to Supabase Edge Function below
+  }
+
+  const edgeRes = await fetch(SUPABASE_URL + '/functions/v1/' + endpointName, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'apikey': SUPABASE_KEY,
+      'Authorization': 'Bearer ' + SUPABASE_KEY
+    },
+    body: JSON.stringify(payload)
+  });
+
+  let edgeData = {};
+  try {
+    edgeData = await edgeRes.json();
+  } catch (_) {
+    edgeData = { error: 'Invalid response from payment verification server' };
+  }
+  return { ok: edgeRes.ok, status: edgeRes.status, data: edgeData };
+}
+
+/* RENDER CONFIRMED BOOKING */
+function renderConfirmedBooking(verifyData){
+  const b = verifyData.booking || {};
+  const ref = verifyData.reference || b.reference || activeReference;
+
+  localStorage.setItem('ftKarnaLastReference', ref);
+  if (b.email) localStorage.setItem('ftKarnaCustomerEmail', b.email);
+  if (b.contact) localStorage.setItem('ftKarnaCustomerContact', b.contact);
+
+  document.getElementById('reference').textContent = ref;
+  document.getElementById('confirmedPaymentBadge').textContent = 'PAYMENT STATUS: ' + (verifyData.payment_status || 'PAID').toUpperCase();
+  document.getElementById('confirmedBookingBadge').textContent = 'BOOKING STATUS: ' + (verifyData.booking_status || 'CONFIRMED').toUpperCase();
+  document.getElementById('trackNowLink').href = 'track.html?id=' + encodeURIComponent(ref);
+
+  const detailsGrid = document.getElementById('confirmedDetailsGrid');
+  detailsGrid.innerHTML = [
+    { label: 'CUSTOMER NAME', value: b.full_name || form.elements.fullName.value || '—' },
+    { label: 'EVENT', value: b.event || form.elements.eventType.value || '—' },
+    { label: 'PACKAGE', value: reelLabels[b.reels] || b.reels || reelLabels[reelsSelect.value] || '—' },
+    { label: 'AMOUNT PAID', value: b.price || selectedPrice || (b.payment_amount ? '₹' + b.payment_amount + '/-' : '—') },
+    { label: 'EVENT DATE & TIME', value: ((b.booking_date || form.elements.date.value || '') + ' ' + (b.booking_time || form.elements.time.value || '')).trim() || '—' },
+    { label: 'PAYMENT GATEWAY', value: 'Cashfree (' + (verifyData.order_id || b.cashfree_order_id || 'Verified') + ')' }
+  ].map(function(item){
+    return '<div class="confirm-item"><span>' + esc(item.label) + '</span><strong>' + esc(item.value) + '</strong></div>';
+  }).join('');
+
+  payment.classList.add('hidden');
+  pendingBanner.classList.add('hidden');
+  failedBanner.classList.add('hidden');
+  success.classList.remove('hidden');
+
+  success.scrollIntoView({
+    behavior: 'smooth',
+    block: 'start'
+  });
+}
+
+/* RENDER PENDING STATE */
+function renderPendingState(reference, orderId, msg){
+  activeReference = reference || activeReference;
+  activeOrderId = orderId || activeOrderId;
+  document.getElementById('pendingReference').textContent = activeReference ? 'Reference: ' + activeReference : '';
+  document.getElementById('pendingText').textContent = msg || 'Your payment is currently pending confirmation. Click below to re-check status.';
+  payment.classList.add('hidden');
+  failedBanner.classList.add('hidden');
+  success.classList.add('hidden');
+  pendingBanner.classList.remove('hidden');
+  pendingBanner.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+/* RENDER FAILED STATE */
+function renderFailedState(reference, orderId, msg){
+  activeReference = reference || activeReference;
+  activeOrderId = orderId || activeOrderId;
+  document.getElementById('failedReference').textContent = activeReference ? 'Reference: ' + activeReference : '';
+  document.getElementById('failedText').textContent = msg || 'Your payment was not completed or failed verification. Your booking is not confirmed yet. You can safely retry payment.';
+  cashfreeBtn.disabled = false;
+  pendingBanner.classList.add('hidden');
+  success.classList.add('hidden');
+  failedBanner.classList.remove('hidden');
+  failedBanner.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+/* SERVER-SIDE PAYMENT VERIFICATION */
+async function verifyOrderOnServer(orderId, reference){
+  paymentMessage.textContent = 'Verifying payment with Cashfree server...';
+
+  const result = await callPaymentEndpoint('verify-cashfree-payment', {
+    order_id: orderId,
+    reference: reference
+  });
+
+  if (result.ok && result.data && result.data.verified && result.data.payment_status === 'Paid') {
+    renderConfirmedBooking(result.data);
+    return;
+  }
+
+  const pStatus = (result.data && result.data.payment_status) || 'Pending';
+  const msg = (result.data && (result.data.message || result.data.error)) || '';
+
+  if (pStatus === 'Failed') {
+    renderFailedState(reference, orderId, msg);
+  } else {
+    renderPendingState(reference, orderId, msg);
+  }
+}
+
+/* START CASHFREE PAYMENT */
+async function startCashfreePayment(){
+  if (!form.reportValidity()) return;
+
+  if (!reelsSelect.value) {
+    paymentMessage.textContent = 'Please select your reel package before proceeding.';
+    return;
+  }
+
+  cashfreeBtn.disabled = true;
+  failedBanner.classList.add('hidden');
+  pendingBanner.classList.add('hidden');
+  paymentMessage.textContent = 'Creating pending booking and secure Cashfree payment session...';
+
+  const d = new FormData(form);
+  const payload = {
+    fullName: d.get('fullName') || '',
+    contact: d.get('contact') || '',
+    email: d.get('email') || '',
+    eventType: d.get('eventType') || '',
+    date: d.get('date') || '',
+    time: d.get('time') || '',
+    location: d.get('location') || '',
+    reels: reelsSelect.value,
+    brief: d.get('brief') || '',
+    returnUrlBase: window.location.origin,
+    existingReference: activeReference || undefined
+  };
+
+  try {
+    const res = await callPaymentEndpoint('create-cashfree-order', payload);
+
+    if (!res.ok || !res.data || !res.data.payment_session_id) {
+      throw new Error((res.data && res.data.error) || 'Unable to create Cashfree payment session.');
+    }
+
+    activeReference = res.data.reference;
+    activeOrderId = res.data.order_id;
+
+    // Store customer lookup helpers locally (never used as proof of payment)
+    localStorage.setItem('ftKarnaPendingReference', activeReference);
+    localStorage.setItem('ftKarnaPendingOrderId', activeOrderId);
+    localStorage.setItem('ftKarnaCustomerEmail', String(payload.email));
+    localStorage.setItem('ftKarnaCustomerContact', String(payload.contact));
+
+    if (typeof window.Cashfree !== 'function') {
+      throw new Error('Cashfree Checkout SDK failed to load. Please check your internet connection.');
+    }
+
+    const cfMode = res.data.environment === 'production' ? 'production' : 'sandbox';
+    const cashfree = window.Cashfree({ mode: cfMode });
+
+    paymentMessage.textContent = 'Opening secure Cashfree checkout...';
+
+    const checkoutResult = await cashfree.checkout({
+      paymentSessionId: res.data.payment_session_id,
+      redirectTarget: '_modal'
+    });
+
+    if (checkoutResult && checkoutResult.error) {
+      renderFailedState(
+        activeReference,
+        activeOrderId,
+        checkoutResult.error.message || 'Payment checkout was closed or cancelled. Your booking remains unconfirmed.'
+      );
+      return;
+    }
+
+    // Always verify on the server after modal completion or redirect
+    await verifyOrderOnServer(activeOrderId, activeReference);
+
+  } catch (err) {
+    console.error('Cashfree payment error:', err);
+    paymentMessage.textContent = err.message || 'Unable to start payment. Please check configuration and try again.';
+    cashfreeBtn.disabled = false;
+  }
+}
+
+cashfreeBtn.addEventListener('click', startCashfreePayment);
+
+recheckBtn.addEventListener('click', async function(){
+  if (!activeOrderId) return;
+  recheckBtn.disabled = true;
+  recheckBtn.textContent = 'VERIFYING WITH SERVER...';
+  try {
+    await verifyOrderOnServer(activeOrderId, activeReference);
+  } finally {
+    recheckBtn.disabled = false;
+    recheckBtn.textContent = 'CHECK PAYMENT STATUS AGAIN';
+  }
+});
+
+retryPaymentBtn.addEventListener('click', function(){
+  failedBanner.classList.add('hidden');
+  payment.classList.remove('hidden');
+  cashfreeBtn.disabled = false;
+  paymentMessage.textContent = 'Ready to retry secure payment with Cashfree.';
+  payment.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+
+retryFromPendingBtn.addEventListener('click', function(){
+  pendingBanner.classList.add('hidden');
+  payment.classList.remove('hidden');
+  cashfreeBtn.disabled = false;
+  paymentMessage.textContent = 'Ready to retry secure payment with Cashfree.';
+  payment.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+
+/* HANDLE CASHFREE RETURN URL REDIRECT (?order_id=...&ref=...) */
+window.addEventListener('DOMContentLoaded', async function(){
+  const params = new URLSearchParams(window.location.search);
+  const returnedOrderId = params.get('order_id');
+  const returnedRef = params.get('ref') || localStorage.getItem('ftKarnaPendingReference') || '';
+
+  if (returnedOrderId) {
+    activeOrderId = returnedOrderId;
+    activeReference = returnedRef;
+    renderPendingState(returnedRef, returnedOrderId, 'Verifying your Cashfree payment with our server...');
+    await verifyOrderOnServer(returnedOrderId, returnedRef);
+  }
+});
+
+/* BACK BUTTON ANIMATION */
+function animateBack(e){
+  e.preventDefault();
+  const homeUrl = new URL('karna2.html', window.location.href).href;
+  document.body.classList.add('page-exit');
+  setTimeout(function(){
+    window.location.assign(homeUrl);
+  }, 450);
+}
+</script>
+
+</body>
+</html>

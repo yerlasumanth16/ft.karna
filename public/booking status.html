@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FT Karnaa | My Bookings</title>
+<script>(function(){try{var f=window.fetch;var d=Object.getOwnPropertyDescriptor(window,'fetch')||Object.getOwnPropertyDescriptor(Window.prototype,'fetch');if(d&&d.configurable!==false&&(!d.writable||!d.set)){Object.defineProperty(window,'fetch',{configurable:true,enumerable:true,get:function(){return f;},set:function(fn){if(typeof fn==='function')f=fn;}});}}catch(_){}})();</script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#000;color:#fff;font-family:Arial,Helvetica,sans-serif}.wrap{width:min(1000px,calc(100% - 32px));margin:auto}
+header{height:86px;display:flex;align-items:center;justify-content:space-between;padding:0 30px;border-bottom:1px solid #181818}header img{width:150px;max-height:60px;object-fit:contain}.back{background:#ff1018;color:#fff;text-decoration:none;border-radius:8px;padding:12px 18px;font-weight:900;display:inline-block}.back:hover{background:#df0910}.page-exit{animation:pageExit .45s ease forwards}@keyframes pageExit{from{opacity:1;transform:translateX(0)}to{opacity:0;transform:translateX(40px)}}
+main{padding:65px 0}.eyebrow{color:#ff1018;font-size:11px;font-weight:900;letter-spacing:.15em;text-transform:uppercase}.head{margin-bottom:28px}.head h1{font-size:42px;margin:8px 0}.head p{color:#888;line-height:1.6}
+.lookup-card{background:#111;border:1px solid #292929;border-radius:16px;padding:22px;margin-bottom:24px}
+.lookup-grid{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end}
+.lookup-card label{display:block;color:#aaa;font-size:10px;font-weight:900;letter-spacing:.08em;margin-bottom:6px}
+.lookup-card input{width:100%;background:#050505;color:#fff;border:1px solid #303030;border-radius:8px;padding:13px;outline:none}
+.lookup-card input:focus{border-color:#ff1018}
+.lookup-btn{background:#ff1018;color:#fff;border:0;border-radius:8px;padding:13px 20px;font-weight:900;cursor:pointer;height:44px}
+.lookup-btn:hover{background:#df0910}
+.lookup-hint{color:#777;font-size:12px;margin:10px 0 0}
+.list{display:grid;gap:16px}.booking{background:#111;border:1px solid #292929;border-radius:16px;padding:22px}.top{display:flex;justify-content:space-between;gap:15px;align-items:flex-start}.ref{color:#ff1018;font-size:22px;font-weight:900;letter-spacing:.06em}.badges{display:flex;gap:8px;flex-wrap:wrap}.status{display:inline-block;padding:7px 10px;border:1px solid #ff1018;border-radius:999px;background:#180708;font-size:11px;font-weight:900}.status.paid{border-color:#19c37d;background:#062814;color:#4df0a8}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}.item{background:#080808;border:1px solid #242424;border-radius:9px;padding:12px}.item span{display:block;color:#777;font-size:9px;font-weight:900;letter-spacing:.1em;margin-bottom:5px}.item strong{font-size:13px}.actions{margin-top:17px;display:flex;gap:10px;flex-wrap:wrap}.btn{display:inline-block;text-decoration:none;background:#ff1018;color:#fff;padding:10px 14px;border-radius:8px;font-weight:900;font-size:12px}.btn.alt{background:#181818;border:1px solid #333}.empty{background:#111;border:1px dashed #333;border-radius:16px;padding:35px;text-align:center;color:#888}.empty h2{color:#fff;margin-top:0}.empty a{display:inline-block;margin-top:12px;background:#ff1018;color:#fff;text-decoration:none;padding:12px 18px;border-radius:8px;font-weight:900}
+@media(max-width:700px){header{padding:0 18px}.head h1{font-size:34px}.top{flex-direction:column}.lookup-grid{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}}@media(max-width:450px){.grid{grid-template-columns:1fr}}
+</style>
+<script>
+const SUPABASE_URL = 'https://xvljgiwtrbpzlytbkyre.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_ZyrntC89g9TgCpn8L0q8ZQ_PQh7pWAL';
+</script>
+</head>
+<body>
+<header><a href="karna2.html"><img src="ftkarna.PNG" alt="FT Karnaa"></a><a class="back" href="karna2.html" onclick="animateBack(event)">← BACK</a></header>
+<main>
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">FT Karnaa Booking</div>
+      <h1>My Bookings</h1>
+      <p>View your booked slots, reference numbers, Cashfree payment status, and current creator assignment directly from our database.</p>
+    </div>
+
+    <div class="lookup-card">
+      <form id="lookupForm">
+        <div class="lookup-grid">
+          <div>
+            <label>BOOKING REFERENCE OR EMAIL *</label>
+            <input id="lookupPrimary" required placeholder="e.g. FT-26-A12 or you@example.com">
+          </div>
+          <div>
+            <label>REGISTERED CONTACT NUMBER (FOR VERIFICATION) *</label>
+            <input id="lookupContact" required placeholder="e.g. 9876543210">
+          </div>
+          <button type="submit" class="lookup-btn">FIND MY BOOKINGS</button>
+        </div>
+        <p class="lookup-hint">For your privacy, bookings are retrieved from Supabase only when your reference/email matches your registered contact number.</p>
+      </form>
+    </div>
+
+    <div id="bookings" class="list"></div>
+  </div>
+</main>
+<script>
+const reelNames = {1499:'1 Reel', 2999:'2 Reels', 4499:'3 Reels', 5999:'4 Reels', '1':'1 Reel', '2':'2 Reels', '3':'3 Reels', '4':'4 Reels'};
+const list = document.getElementById('bookings');
+const lookupForm = document.getElementById('lookupForm');
+const lookupPrimary = document.getElementById('lookupPrimary');
+const lookupContact = document.getElementById('lookupContact');
+
+function esc(v){
+  return String(v ?? '').replace(/[&<>'"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
+}
+
+function normalizeDigits(phone){
+  const d = String(phone || '').replace(/\D/g, '');
+  return d.length >= 10 ? d.slice(-10) : d;
+}
+
+function derivePaymentGateway(b){
+  if (b.payment_gateway) return b.payment_gateway;
+  if (b.payment_method && b.payment_method.toLowerCase().includes('cashfree')) return 'Cashfree';
+  return b.payment_method || 'Cashfree';
+}
+
+function derivePaymentStatus(b){
+  if (b.payment_status) return b.payment_status;
+  if (b.status === 'Confirmed' || b.status === 'Payment Completed') return 'Paid';
+  if (b.status === 'Payment Failed') return 'Failed';
+  return 'Pending';
+}
+
+function renderBookings(rows, emptyTitle, emptyMessage){
+  if (!rows || !rows.length) {
+    list.innerHTML = '<div class="empty"><h2>' + esc(emptyTitle || 'No bookings found') + '</h2><p>' + esc(emptyMessage || 'Enter your booking reference or email along with your registered contact number above, or book a new slot.') + '</p><a href="booking slot.html">BOOK A SLOT</a></div>';
+    return;
+  }
+
+  list.innerHTML = rows.map(b => {
+    const pStatus = derivePaymentStatus(b);
+    const bStatus = b.status || 'Pending Payment';
+    const gateway = derivePaymentGateway(b);
+    const amountDisplay = b.price || (b.payment_amount ? '₹' + b.payment_amount + '/-' : (b.reels ? '₹' + b.reels + '/-' : '—'));
+
+    return `<article class="booking">
+      <div class="top">
+        <div>
+          <div class="eyebrow">Booking Reference</div>
+          <div class="ref">${esc(b.reference)}</div>
+        </div>
+        <div class="badges">
+          <div class="status ${pStatus.toLowerCase() === 'paid' ? 'paid' : ''}">PAYMENT: ${esc(pStatus.toUpperCase())}</div>
+          <div class="status">STATUS: ${esc(bStatus.toUpperCase())}</div>
+        </div>
+      </div>
+      <div class="grid">
+        <div class="item"><span>CUSTOMER NAME</span><strong>${esc(b.full_name || b.name || '—')}</strong></div>
+        <div class="item"><span>EVENT</span><strong>${esc(b.event || '—')}</strong></div>
+        <div class="item"><span>REEL PACKAGE</span><strong>${esc(reelNames[b.reels] || b.reels || '—')}</strong></div>
+        <div class="item"><span>BOOKING DATE</span><strong>${esc(b.booking_date || b.date || '—')}</strong></div>
+        <div class="item"><span>BOOKING TIME</span><strong>${esc(b.booking_time || b.time || '—')}</strong></div>
+        <div class="item"><span>AMOUNT</span><strong>${esc(amountDisplay)}</strong></div>
+        <div class="item"><span>PAYMENT GATEWAY</span><strong>${esc(gateway)}</strong></div>
+        <div class="item"><span>PAYMENT STATUS</span><strong>${esc(pStatus)}</strong></div>
+        <div class="item"><span>CREATOR</span><strong>${esc(b.creator || 'Pending assignment')}</strong></div>
+        <div class="item"><span>CONTACT INFORMATION</span><strong>${esc(b.contact || '—')} (${esc(b.email || '—')})</strong></div>
+        <div class="item"><span>BOOKING STATUS</span><strong>${esc(bStatus)}</strong></div>
+        <div class="item"><span>LOCATION</span><strong>${esc(b.location || '—')}</strong></div>
+      </div>
+      <div class="actions">
+        <a class="btn" href="track.html?id=${encodeURIComponent(b.reference)}">TRACK STATUS</a>
+        <a class="btn alt" href="mailto:ft.karnaa@gmail.com?subject=${encodeURIComponent('Booking ' + b.reference)}">CONTACT ADMIN</a>
+      </div>
+    </article>`;
+  }).join('');
+}
+
+async function fetchCustomerBookings(primaryInput, contactInput){
+  const primary = String(primaryInput || '').trim();
+  const contactDigits = normalizeDigits(contactInput);
+
+  if (!primary) return;
+
+  list.innerHTML = '<div class="empty"><h2>Loading your bookings...</h2><p>Connecting securely to Supabase database...</p></div>';
+
+  try {
+    // 1. Try secure backend lookup endpoint first
+    try {
+      const apiRes = await fetch('/api/my-bookings', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ query: primary, contact: contactInput })
+      });
+      if (apiRes.ok && (apiRes.headers.get('content-type') || '').includes('application/json')) {
+        const apiData = await apiRes.json();
+        if (Array.isArray(apiData.bookings)) {
+          renderBookings(apiData.bookings, 'No matching bookings found', 'Please verify that your Reference Number / Email and registered Contact Number match your booking.');
+          return;
+        }
+      }
+    } catch (_) {}
+
+    // 2. Direct Supabase REST query filtered by reference or email
+    let queryParam = '';
+    if (primary.includes('@')) {
+      queryParam = 'email=ilike.' + encodeURIComponent(primary);
+    } else {
+      queryParam = 'reference=eq.' + encodeURIComponent(primary.toUpperCase());
+    }
+
+    const response = await fetch(`${SUPABASE_URL}/rest/v1/bookings?${queryParam}&select=*&order=reference.desc`, {
+      method: 'GET',
+      headers: {
+        'apikey': SUPABASE_KEY,
+        'Authorization': 'Bearer ' + SUPABASE_KEY
+      }
+    });
+
+    if (!response.ok) {
+      throw new Error('Database error (' + response.status + ')');
+    }
+
+    const rows = await response.json();
+
+    // Enforce customer ownership check on contact number so one customer cannot view another customer's private details
+    const verifiedRows = rows.filter(row => {
+      if (!contactDigits) return false;
+      const rowDigits = normalizeDigits(row.contact);
+      return rowDigits === contactDigits;
+    });
+
+    if (verifiedRows.length > 0) {
+      localStorage.setItem('ftKarnaCustomerEmail', primary);
+      localStorage.setItem('ftKarnaCustomerContact', contactInput);
+    }
+
+    renderBookings(
+      verifiedRows,
+      'No matching bookings found',
+      'We could not find any bookings matching both your Reference/Email and your registered Contact Number.'
+    );
+  } catch (err) {
+    console.error('Supabase booking retrieval error:', err);
+    renderBookings([], 'Unable to retrieve bookings', err.message || 'Please check your connection and try again.');
+  }
+}
+
+lookupForm.addEventListener('submit', function(e){
+  e.preventDefault();
+  fetchCustomerBookings(lookupPrimary.value, lookupContact.value);
+});
+
+// Auto-load if customer recently completed a booking in this browser session
+window.addEventListener('DOMContentLoaded', function(){
+  const savedEmail = localStorage.getItem('ftKarnaCustomerEmail') || '';
+  const savedRef = localStorage.getItem('ftKarnaLastReference') || '';
+  const savedContact = localStorage.getItem('ftKarnaCustomerContact') || '';
+
+  const initialPrimary = savedEmail || savedRef;
+  if (initialPrimary && savedContact) {
+    lookupPrimary.value = initialPrimary;
+    lookupContact.value = savedContact;
+    fetchCustomerBookings(initialPrimary, savedContact);
+  } else {
+    if (initialPrimary) lookupPrimary.value = initialPrimary;
+    renderBookings([], 'Verify your details to view bookings', 'Enter your booking reference or email address along with your registered contact number above.');
+  }
+});
+
+function animateBack(e){
+  e.preventDefault();
+  const homeUrl = new URL('karna2.html', window.location.href).href;
+  document.body.classList.add('page-exit');
+  setTimeout(function(){
+    window.location.assign(homeUrl);
+  },450);
+}
+</script>
+</body></html>
